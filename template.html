@@ -104,8 +104,7 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:50;background:var(--bar);backdrop-filter:blur(14px) saturate(1.1);border-bottom:1px solid var(--line-2)}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--mint),rgba(143,227,192,.35));transform:scaleX(0);transform-origin:0 50%;opacity:.75}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
-.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
-.mark-box{width:37px;height:37px;border:1px solid rgba(143,227,192,.55);border-radius:var(--r);display:grid;place-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mint)}
+.mark{display:flex;align-items:center;text-decoration:none}
 .mark-txt{font-family:var(--serif);font-size:14.5px;line-height:1.15}
 .mark-txt small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .nav{display:flex;align-items:center;gap:26px}
@@ -351,8 +350,7 @@ h1 em{font-style:italic;color:var(--ink-2)}
 /* bar atas menyusut */
 .top-in{transition:height .28s ease}
 .top.kecil .top-in{height:56px}
-.mark-box,.mark-txt,.tanya,.tema{transition:transform .28s ease,width .28s ease,height .28s ease,border-color .16s,color .16s}
-.top.kecil .mark-box{width:31px;height:31px;font-size:11px}
+.mark-txt,.tanya,.tema{transition:transform .28s ease,border-color .16s,color .16s}
 
 /* pesan chat muncul */
 .msg{animation:muncul .32s cubic-bezier(.2,.7,.2,1) both}
@@ -377,7 +375,6 @@ h1 em{font-style:italic;color:var(--ink-2)}
 [data-theme="light"] .msg.user{background:var(--mint);border-color:var(--mint);color:#fff}
 [data-theme="light"] .btn:hover,
 [data-theme="light"] .askrow button:hover{background:#0c5744;border-color:#0c5744}
-[data-theme="light"] .mark-box{border-color:rgba(15,107,82,.45)}
 [data-theme="light"] .tanya::before{box-shadow:0 0 0 3px rgba(15,107,82,.14)}
 [data-theme="light"] .fab{border-color:rgba(15,107,82,.4);box-shadow:0 16px 34px -22px rgba(26,29,27,.45)}
 [data-theme="light"] .chat{border-color:rgba(15,107,82,.22);box-shadow:0 40px 80px -34px rgba(26,29,27,.35)}
@@ -549,7 +546,6 @@ h1 em{font-style:italic;color:var(--ink-2)}
   <div class="progress" id="progress"></div>
   <div class="wrap top-in">
     <a class="mark" href="#atas">
-      <span class="mark-box">ZR</span>
       <span class="mark-txt">Zhabyan Rafnan<small>statistika · sains data</small></span>
     </a>
     <nav class="nav">
