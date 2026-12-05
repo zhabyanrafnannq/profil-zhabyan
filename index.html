@@ -1,0 +1,2211 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhabyan Rafnan — Statistika dan Sains Data</title>
+<meta name="description" content="Profil Zhabyan Rafnan Nur Qohharsya, mahasiswa Statistika dan Sains Data Universitas Negeri Semarang. Dashboard data publik Indonesia, analisis spasial, Kaggle.">
+<meta name="theme-color" content="#0e1110">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("tema");
+    if (t !== "light" && t !== "dark") {
+      t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+})();
+</script>
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Zhabyan Rafnan — Statistika dan Sains Data">
+<meta property="og:description" content="Dashboard data publik Indonesia, analisis spasial 514 kabupaten/kota, dan dua kompetisi Kaggle. Ada asisten tanya jawab yang jalan tanpa internet.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1110'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='29' fill='%238fe3c0' text-anchor='middle'%3EZR%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0e1110;
+  --panel:#141917;
+  --panel-2:#181f1c;
+  --ink:#efe9dd;
+  --ink-2:#bcbeb4;
+  --muted:#9aa096;
+  --line:rgba(239,233,221,.14);
+  --line-2:rgba(239,233,221,.07);
+  --mint:#8fe3c0;
+  --amber:#e8b475;
+  --clay:#d98d70;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --bar:rgba(14,17,16,.84);
+  --card-a:#19201d;
+  --card-b:#121715;
+  --node:rgba(0,0,0,.22);
+  --chat:#0f1413;
+  --chat-bot:#161c1a;
+  --field:#0b100f;
+  --node-ink:#b3b8ae;
+  --r:4px;
+  color-scheme:dark;
+}
+
+/* sistem huruf, tiga peran saja:
+   serif = judul, paragraf, isi proyek, pesan chat (bacaan)
+   sans  = kontrol: tombol, navigasi, chip, kolom isian (sentuhan)
+   mono  = label data: nomor, tahun, stack, kode, catatan kaki */
+
+
+/* tema cerah */
+[data-theme="light"]{
+  --bg:#f6f3ec;
+  --panel:#fffdf8;
+  --panel-2:#faf7ef;
+  --ink:#1a1d1b;
+  --ink-2:#444b45;
+  --muted:#5b625c;
+  --line:rgba(26,29,27,.2);
+  --line-2:rgba(26,29,27,.13);
+  --mint:#0d5f49;
+  --amber:#8f5416;
+  --clay:#9d4f2c;
+  --bar:rgba(246,243,236,.88);
+  --card-a:#fffdf8;
+  --card-b:#f5f1e7;
+  --node:rgba(15,107,82,.06);
+  --chat:#fffdf8;
+  --chat-bot:#f3efe5;
+  --field:#fbf8f1;
+  --node-ink:#4b524c;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.68;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(920px 640px at 86% -10%, rgba(143,227,192,.11), transparent 62%),
+    radial-gradient(780px 540px at -8% 32%, rgba(232,180,117,.07), transparent 60%),
+    radial-gradient(760px 720px at 58% 110%, rgba(43,107,87,.18), transparent 60%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[hidden]{display:none!important}
+a{color:inherit}
+::selection{background:rgba(143,227,192,.28);color:#fff}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+/* bar atas */
+.top{position:sticky;top:0;z-index:50;background:var(--bar);backdrop-filter:blur(14px) saturate(1.1);border-bottom:1px solid var(--line-2)}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--mint),rgba(143,227,192,.35));transform:scaleX(0);transform-origin:0 50%;opacity:.75}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark-box{width:37px;height:37px;border:1px solid rgba(143,227,192,.55);border-radius:var(--r);display:grid;place-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mint)}
+.mark-txt{font-family:var(--serif);font-size:14.5px;line-height:1.15}
+.mark-txt small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{font-family:var(--sans);font-size:13.5px;color:var(--ink-2);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--ink);border-bottom-color:var(--mint)}
+.tanya{font-family:var(--sans);font-size:13.5px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 17px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.16s}
+.tanya::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(143,227,192,.16)}
+.tanya:hover{border-color:var(--mint);color:#fff}
+.tema{width:37px;height:37px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.16s}
+.tema:hover{border-color:var(--mint);color:var(--mint)}
+.tema svg{width:16px;height:16px;display:none}
+[data-theme="dark"] .tema .ikon-cerah{display:block}
+[data-theme="light"] .tema .ikon-gelap{display:block}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+/* hero */
+.hero{padding-top:62px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:54px;align-items:start}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.kicker::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(143,227,192,.5),transparent)}
+h1{font-weight:400;font-size:clamp(40px,5.6vw,67px);line-height:1.02;letter-spacing:-.025em;margin:0 0 22px}
+h1 em{font-style:italic;color:var(--ink-2)}
+.lead{font-family:var(--serif);font-size:20px;line-height:1.6;margin:0;max-width:32ch}
+.sub{font-family:var(--serif);font-size:16.5px;color:var(--muted);margin:16px 0 0;max-width:42ch;line-height:1.62}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{font-family:var(--sans);font-size:14px;text-decoration:none;padding:12px 20px;border-radius:999px;border:1px solid var(--mint);background:var(--mint);color:#0b1411;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.16s}
+.btn:hover{background:#a8edcf;border-color:#a8edcf}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink-2);background:rgba(255,255,255,.03)}
+.hero-hint{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin:18px 0 0}
+
+/* kartu profil */
+.card-id{background:linear-gradient(178deg,var(--card-a),var(--card-b));border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;transform:rotate(-1.4deg);box-shadow:0 28px 64px -32px #000;position:relative}
+.card-id::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(239,233,221,.10);border-radius:2px;pointer-events:none}
+.card-id h2{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:400;display:flex;justify-content:space-between;gap:10px}
+.card-id h2 span{color:var(--mint)}
+.rows{display:grid;grid-template-columns:74px 1fr;gap:10px 12px;margin:0;padding:14px 0 0;border-top:1px solid var(--line-2)}
+.rows dt{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.rows dd{margin:0;font-family:var(--serif);font-size:13.5px;line-height:1.45}
+.shot{margin:0 0 18px;position:relative;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.shot img{display:block;width:100%;height:auto;filter:saturate(.96) contrast(1.02)}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#f6f3ec;background:linear-gradient(180deg,transparent,rgba(8,11,10,.84))}
+.cardfoot{margin:14px 0 0;padding-top:11px;border-top:1px solid var(--line-2);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--mint);display:flex;justify-content:space-between;gap:10px}
+.cardnote{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted);margin:26px 0 0;max-width:36ch;line-height:1.7}
+.stamp{position:absolute;right:-12px;bottom:-14px;width:92px;height:92px;color:var(--mint);opacity:.6;transform:rotate(9deg)}
+.stamp text{font-family:var(--mono);font-size:7px;letter-spacing:.27em;fill:currentColor}
+
+/* strip angka */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:54px 0 0}
+.strip div{padding:18px 20px 20px;border-right:1px solid var(--line-2)}
+.strip div:first-child{padding-left:0}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-weight:400;font-size:27px;letter-spacing:-.02em;line-height:1.1}
+.strip span{display:block;font-family:var(--serif);font-size:13.5px;color:var(--ink-2);margin-top:6px;line-height:1.45}
+
+/* bagian */
+.sec{padding-block:88px}
+.sec + .sec{border-top:1px solid var(--line-2)}
+.sec-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:54px;align-items:start}
+.sec-label{position:sticky;top:96px}
+.sec-label .num{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--mint);margin-bottom:10px}
+.sec-label h2{font-weight:400;font-size:27px;line-height:1.15;letter-spacing:-.015em;margin:0}
+.sec-label p{font-family:var(--serif);font-size:13.5px;color:var(--muted);margin:12px 0 0;line-height:1.55}
+.body p{margin:0 0 20px;max-width:60ch}
+.body p:last-child{margin-bottom:0}
+.body b{font-weight:600;color:#fff}
+.lead-in{font-size:21px;line-height:1.6;margin:0 0 26px;max-width:54ch}
+.lead-in em{font-style:italic;color:var(--mint)}
+.fieldnote{border:1px solid var(--line);border-radius:var(--r);background:rgba(143,227,192,.035);padding:20px 22px;margin:26px 0 28px;max-width:62ch}
+.fieldnote .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);display:block;margin-bottom:9px}
+.fieldnote p{font-family:var(--serif);font-size:16.5px;margin:0;color:var(--ink-2)}
+
+/* keahlian */
+.skills{border-top:1px solid var(--line)}
+.skill{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;padding:22px 0;border-bottom:1px solid var(--line-2);transition:background .18s}
+.skill:hover{background:rgba(255,255,255,.022)}
+.skill h3{margin:0;font-weight:400;font-size:19px;letter-spacing:-.01em}
+.skill h3 small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+.skill p{margin:0;font-family:var(--serif);font-size:15px;line-height:1.66;color:var(--ink-2)}
+.skill code{font-family:var(--mono);font-size:12.5px;color:var(--mint);background:rgba(143,227,192,.08);border:1px solid rgba(143,227,192,.14);padding:1px 5px;border-radius:2px;white-space:nowrap}
+.skill .ref{font-family:var(--serif);color:var(--muted);font-style:italic}
+.learning{margin:26px 0 0;font-family:var(--serif);font-size:15px;color:var(--muted);max-width:62ch;line-height:1.66}
+.learning b{color:var(--amber);font-weight:600}
+
+/* proyek */
+.proyek-kanan{min-width:0}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.proj{position:relative;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;transition:.18s}
+.proj:hover{border-color:rgba(143,227,192,.42);background:var(--panel-2);transform:translateY(-2px)}
+.idx{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block;margin-right:6px;vertical-align:1px}
+.dot.amber{background:var(--amber)}
+.dot.clay{background:var(--clay)}
+.dot.mute{background:var(--muted)}
+.proj h3{margin:0 0 7px;font-weight:400;font-size:21px;letter-spacing:-.015em}
+.stack{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 13px}
+.proj .desc{font-family:var(--serif);font-size:15px;line-height:1.66;color:var(--ink-2);margin:0 0 18px;flex:1}
+.plinks{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-family:var(--sans);font-size:12.5px}
+.plinks a{color:var(--mint);text-decoration:none;border-bottom:1px solid rgba(143,227,192,.35)}
+.plinks a:hover{border-bottom-color:var(--mint)}
+.plinks button{background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer;border-bottom:1px dotted rgba(239,233,221,.25)}
+.plinks button:hover{color:var(--ink)}
+.proj.feature{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:34px;align-items:start;padding:30px}
+.proj.feature h3{font-size:30px}
+.proj.feature .desc{font-size:15.5px;margin-bottom:20px}
+.flow{display:grid;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted);align-self:center;width:100%}
+.flow .node{border:1px solid var(--line);border-radius:3px;padding:9px 11px;background:var(--node);display:flex;justify-content:space-between;gap:12px}
+.flow .node b{color:var(--ink);font-weight:400;text-transform:uppercase;letter-spacing:.09em}
+.flow .node span{color:var(--node-ink)}
+.flow .node.rangka{border-color:rgba(143,227,192,.35)}
+.flow .arrow{justify-self:center;color:var(--mint);line-height:1}
+.flow .srcs{display:grid;gap:6px;border:1px dashed rgba(239,233,221,.14);border-radius:3px;padding:9px 9px 10px;position:relative}
+.flow .srclbl{position:absolute;top:-7px;left:9px;background:var(--panel);padding:0 5px;font-size:9px;letter-spacing:.18em;color:var(--muted)}
+
+/* status repo langsung */
+.live{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 16px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--mint);animation:denyut 2.6s ease-in-out infinite}
+.live.galat .live-dot{background:var(--amber);animation:none}
+.live-btn{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;background:none;border:0;padding:0 0 1px;border-bottom:1px dotted var(--line);color:var(--muted);cursor:pointer}
+.live-btn:hover{color:var(--mint);border-bottom-color:var(--mint)}
+@keyframes denyut{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* linimasa */
+.tl{margin:0 0 0 4px;padding:0;list-style:none;border-left:1px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 26px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-4.5px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--bg);border:1px solid var(--mint)}
+.tl .when{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);display:block;margin-bottom:5px}
+.tl b{display:block;font-weight:400;font-size:17.5px;letter-spacing:-.01em}
+.tl span{font-family:var(--serif);font-size:15px;color:var(--ink-2);line-height:1.66;display:block;margin-top:3px;max-width:58ch}
+
+/* kontak */
+.clinks{border-top:1px solid var(--line)}
+.clink{display:grid;grid-template-columns:120px minmax(0,1fr) 20px;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line-2);text-decoration:none;transition:.16s}
+.clink span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.clink b{font-weight:400;font-size:18px;letter-spacing:-.01em}
+.clink i{font-style:normal;color:var(--mint);font-family:var(--sans);transition:.16s}
+.clink:hover{background:rgba(255,255,255,.022)}
+.clink:hover i{transform:translateX(4px)}
+.clink:hover b{color:#fff}
+
+/* kaki */
+.foot{border-top:1px solid var(--line);padding:34px 0 108px}
+.foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-family:var(--serif);font-size:13.5px;color:var(--muted);line-height:1.7}
+.foot-in p{margin:0}
+.mono{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
+
+/* chat */
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:var(--panel);border:1px solid rgba(143,227,192,.5);color:var(--ink);border-radius:999px;padding:12px 18px;font-family:var(--sans);font-size:13px;cursor:pointer;box-shadow:0 18px 40px -20px #000;transition:opacity .2s,transform .2s,border-color .2s}
+.fab:hover{border-color:var(--mint);transform:translateY(-1px)}
+.fab .pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(143,227,192,.14)}
+.fab.tuck{opacity:0;pointer-events:none;transform:translateY(10px)}
+.chat{position:fixed;right:22px;bottom:22px;z-index:70;width:408px;max-width:calc(100vw - 20px);height:min(652px,calc(100vh - 40px));background:var(--chat);border:1px solid rgba(143,227,192,.26);border-radius:6px;box-shadow:0 40px 90px -30px #000;display:flex;flex-direction:column;overflow:hidden;font-family:var(--sans)}
+.chat-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 16px 13px;border-bottom:1px solid var(--line)}
+.chat-head b{font-family:var(--serif);font-weight:400;font-size:18px;letter-spacing:-.01em}
+.subhead{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-top:6px}
+.chat-close{background:none;border:0;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:0 3px;font-family:var(--sans)}
+.chat-close:hover{color:var(--ink)}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
+.msg{font-family:var(--serif);max-width:90%;font-size:15px;line-height:1.62;padding:11px 13px;border-radius:4px;overflow-wrap:anywhere}
+.msg.bot{background:var(--chat-bot);border:1px solid var(--line-2)}
+.msg.user{background:var(--mint);color:#0a1411;align-self:flex-end;border:1px solid var(--mint)}
+.msg.bot a{color:var(--mint)}
+.msg .also{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:13.5px}
+.msg .also span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.typing{display:flex;gap:4px;align-items:center;height:11px}
+.typing i{width:5px;height:5px;border-radius:50%;background:var(--mint);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.2}30%{opacity:1}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.chips:empty{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 11px;font:inherit;font-size:11.5px;color:var(--ink-2);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--mint);color:var(--mint)}
+.askrow{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end}
+.askrow textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:4px;padding:9px 11px;font:inherit;font-size:13.5px;line-height:1.45;max-height:96px;outline:none;background:var(--field);color:var(--ink)}
+.askrow textarea:focus{border-color:var(--mint)}
+.askrow textarea::placeholder{color:var(--muted)}
+.askrow button{background:var(--mint);color:#0a1411;border:0;border-radius:4px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}
+.askrow button:hover{background:#a8edcf}
+.fine{margin:0;padding:0 14px 12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted);line-height:1.7}
+
+/* interaksi */
+:root{--mx:50%;--my:50%}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.tilt>*{transform:translateZ(0)}
+.kartu-aktif{border-color:rgba(143,227,192,.45)!important;box-shadow:0 30px 60px -28px rgba(0,0,0,.6),0 0 0 1px rgba(143,227,192,.18)}
+.gradient-border{position:relative}
+.gradient-border::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(120deg,transparent 20%,rgba(143,227,192,.55) 45%,rgba(232,180,117,.45) 55%,transparent 80%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.gradient-border:hover::before{opacity:1;animation:geser 3s linear infinite}
+@keyframes geser{to{background-position:200% 0}}
+
+.dekode{font-variant-numeric:tabular-nums}
+.dekode.is-decoding{text-shadow:0 0 14px rgba(143,227,192,.5)}
+
+.kursor{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;background:var(--mint);pointer-events:none;z-index:9999;mix-blend-mode:difference;transition:width .22s,height .22s,opacity .22s;opacity:0}
+.kursor.besar{width:34px;height:34px;opacity:.5}
+@media (hover:none),(pointer:coarse){.kursor{display:none}}
+
+.floating{animation:melayang 7s ease-in-out infinite}
+@keyframes melayang{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-7px) rotate(-1.1deg)}}
+
+.pesan-detik{opacity:0;transform:translateY(6px);transition:.3s}
+.pesan-detik.muncul{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .floating,.gradient-border:hover::before{animation:none}
+  .dekode.is-decoding{text-shadow:none}
+  .kursor{display:none}
+}
+
+/* gerak */
+@keyframes naik{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes muncul{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes mengglow{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-3%,2%,0) scale(1.06)}100%{transform:translate3d(2%,-2%,0) scale(1.03)}}
+@keyframes putar{from{transform:rotate(9deg)}to{transform:rotate(369deg)}}
+
+.js .masuk{opacity:0;animation:naik .85s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-copy > .masuk:nth-child(1){animation-delay:.04s}
+.hero-copy > .masuk:nth-child(2){animation-delay:.12s}
+.hero-copy > .masuk:nth-child(3){animation-delay:.2s}
+.hero-copy > .masuk:nth-child(4){animation-delay:.27s}
+.hero-copy > .masuk:nth-child(5){animation-delay:.34s}
+.hero-copy > .masuk:nth-child(6){animation-delay:.4s}
+.masuk.tunda{animation-delay:.32s}
+
+/* latar bergerak, sangat pelan */
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.glow i{position:absolute;display:block;border-radius:50%;filter:blur(0);opacity:.5}
+.glow i:nth-child(1){width:52vw;height:52vw;right:-12vw;top:-16vw;background:radial-gradient(circle,rgba(143,227,192,.13),transparent 66%);animation:mengglow 34s ease-in-out infinite alternate}
+.glow i:nth-child(2){width:44vw;height:44vw;left:-14vw;top:38vh;background:radial-gradient(circle,rgba(232,180,117,.10),transparent 66%);animation:mengglow 46s ease-in-out infinite alternate-reverse}
+[data-theme="light"] .glow i:nth-child(1){background:radial-gradient(circle,rgba(15,107,82,.13),transparent 66%);opacity:.45}
+[data-theme="light"] .glow i:nth-child(2){background:radial-gradient(circle,rgba(143,84,22,.10),transparent 66%);opacity:.4}
+
+/* stempel berputar pelan */
+.stamp{animation:putar 90s linear infinite}
+
+/* garis di bawah judul seksi */
+.sec-label h2{position:relative;padding-bottom:0}
+.sec-label h2::after{content:"";display:block;width:36px;height:1px;margin-top:14px;background:var(--mint);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,.7,.2,1) .15s}
+.sec-label.in h2::after{transform:scaleX(1)}
+
+/* bar atas menyusut */
+.top-in{transition:height .28s ease}
+.top.kecil .top-in{height:56px}
+.mark-box,.mark-txt,.tanya,.tema{transition:transform .28s ease,width .28s ease,height .28s ease,border-color .16s,color .16s}
+.top.kecil .mark-box{width:31px;height:31px;font-size:11px}
+
+/* pesan chat muncul */
+.msg{animation:muncul .32s cubic-bezier(.2,.7,.2,1) both}
+
+/* perpindahan tema tanpa kedip */
+.pindah-tema,.pindah-tema *{transition:background-color .34s ease,color .34s ease,border-color .34s ease,fill .34s ease!important}
+
+/* animasi masuk */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* penyesuaian tema cerah */
+[data-theme="light"] body::before{
+  background:
+    radial-gradient(920px 640px at 86% -10%, rgba(15,107,82,.10), transparent 62%),
+    radial-gradient(780px 540px at -8% 32%, rgba(143,84,22,.07), transparent 60%),
+    radial-gradient(760px 720px at 58% 110%, rgba(15,107,82,.08), transparent 60%);
+}
+[data-theme="light"] body::after{opacity:.035}
+[data-theme="light"] .btn,
+[data-theme="light"] .askrow button,
+[data-theme="light"] .msg.user{background:var(--mint);border-color:var(--mint);color:#fff}
+[data-theme="light"] .btn:hover,
+[data-theme="light"] .askrow button:hover{background:#0c5744;border-color:#0c5744}
+[data-theme="light"] .mark-box{border-color:rgba(15,107,82,.45)}
+[data-theme="light"] .tanya::before{box-shadow:0 0 0 3px rgba(15,107,82,.14)}
+[data-theme="light"] .fab{border-color:rgba(15,107,82,.4);box-shadow:0 16px 34px -22px rgba(26,29,27,.45)}
+[data-theme="light"] .chat{border-color:rgba(15,107,82,.22);box-shadow:0 40px 80px -34px rgba(26,29,27,.35)}
+[data-theme="light"] .card-id{box-shadow:0 26px 52px -34px rgba(26,29,27,.42)}
+[data-theme="light"] .card-id::before{border-color:rgba(26,29,27,.13)}
+[data-theme="light"] .skill code{background:rgba(15,107,82,.07);border-color:rgba(15,107,82,.16)}
+[data-theme="light"] ::selection{background:rgba(15,107,82,.18);color:#0b1411}
+[data-theme="light"] .shot figcaption{color:#f6f3ec}
+[data-theme="light"] .proj:hover{background:var(--panel-2)}
+[data-theme="light"] .skill:hover{background:rgba(26,29,27,.025)}
+[data-theme="light"] .clink:hover{background:rgba(26,29,27,.025)}
+[data-theme="light"] .fieldnote{background:rgba(15,107,82,.05)}
+[data-theme="light"] .plinks button{color:#565d57;border-bottom-color:rgba(26,29,27,.35)}
+[data-theme="light"] .plinks button:hover{color:var(--mint)}
+[data-theme="light"] .proj{border-color:rgba(26,29,27,.14)}
+[data-theme="light"] .proj:hover{border-color:rgba(15,107,82,.45)}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:42px}
+  .sec-grid{grid-template-columns:1fr;gap:24px}
+  .sec-label{position:static;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .sec-label .num{margin:0}
+  .sec-label p{display:none}
+  .lead,.lead-in{max-width:none}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .strip div:nth-child(1),.strip div:nth-child(2){border-bottom:1px solid var(--line-2)}
+  .strip div:nth-child(3){padding-left:0}
+  .pgrid{grid-template-columns:1fr}
+  .proj.feature{grid-column:auto;grid-template-columns:1fr;gap:22px}
+  .skill{grid-template-columns:1fr;gap:8px}
+  .skill:hover{background:none}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .foot{padding:30px 0 96px}
+  .nav{display:none}
+  .hero{padding-top:38px}
+  .sec{padding-block:58px}
+  .card-id{transform:none}
+  .stamp{right:0;bottom:-12px;width:74px;height:74px}
+  .clink{grid-template-columns:1fr 20px;gap:4px}
+  .clink span{grid-column:1 / -1}
+  .chat{right:0;bottom:0;width:100%;max-width:none;height:100%;border-radius:0;border:0}
+  .fab{right:14px;bottom:14px;padding:11px 16px}
+  body.chat-open{overflow:hidden}
+  .strip b{font-size:24px}
+  .proj.feature{padding:22px}
+  h1{font-size:clamp(34px,9.4vw,46px)}
+  .lead{font-size:18.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}
+  .js .reveal,.js .masuk{opacity:1;transform:none}
+  .glow{display:none}
+  .stamp{animation:none}
+  .sec-label h2::after{transform:scaleX(1)}
+}
+
+/* ===== cetak ===== */
+@media print{
+  :root,html[data-theme="light"],html[data-theme="dark"]{
+    --bg:#fff;--panel:#fff;--panel-2:#fff;--ink:#111;--ink-2:#2c2c2c;--muted:#555;
+    --line:#c9c9c9;--line-2:#dedede;--mint:#0d5f49;--amber:#7a5312;--bar:#fff;--chat:#fff;--field:#fff;
+  }
+  .nav,.fab,.chat,.live,.tema,.tanya,.actions,.hero-hint,.palette,.kursor,.progres,.filter,.lang,.tiruan,.noprint{display:none!important}
+  body{background:#fff!important;color:#111!important;font-size:10.5pt}
+  .wrap{max-width:none;padding:0 6mm}
+  .hero{padding-top:0!important;min-height:0!important}
+  .hero-grid,.sec-grid{display:block!important}
+  .proj,.card-id,.skill,.clink,.tl li{background:#fff!important;border-color:#c9c9c9!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+  .pgrid{grid-template-columns:1fr 1fr;gap:6mm}
+  section{break-inside:avoid;page-break-inside:avoid;padding:5mm 0!important}
+  h1{font-size:26pt!important}
+  h2{font-size:15pt!important}
+  .gradient-border::before,.glow,.grain,.stamp{display:none!important}
+  a{color:#111!important;text-decoration:none}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-family:var(--mono);font-size:7.5pt;color:#555;word-break:break-all}
+  .shot{display:none!important}
+  .desc,.lead,.sub,.skill p,.tl span{color:#2c2c2c!important}
+}
+
+
+.cari{display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid var(--line-2);border-radius:3px;padding:6px 9px;color:var(--muted);font-family:var(--sans);font-size:12px;cursor:pointer;transition:.16s}
+.cari:hover{color:var(--ink);border-color:var(--line)}
+.cari svg{width:13px;height:13px}
+.cari kbd{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line-2);border-radius:2px;padding:1px 4px;color:var(--muted)}
+@media (max-width:760px){.cari-t,.cari kbd{display:none}.cari{padding:7px}}
+@media print{.cari{display:none!important}}
+
+/* ===== command palette ===== */
+.palette{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(6,9,8,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .18s}
+.palette[hidden]{display:none}
+.palette.buka{opacity:1;pointer-events:auto}
+.palette-box{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);overflow:hidden;transform:translateY(-8px) scale(.985);transition:transform .18s}
+.palette.buka .palette-box{transform:none}
+.palette input{width:100%;border:0;border-bottom:1px solid var(--line);background:var(--field);color:var(--ink);font-family:var(--sans);font-size:15px;padding:16px 18px;outline:none}
+.palette input::placeholder{color:var(--muted)}
+.palette ul{list-style:none;margin:0;padding:6px;max-height:52vh;overflow-y:auto}
+.palette li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:5px;cursor:pointer;font-family:var(--sans);font-size:13.5px;color:var(--ink-2)}
+.palette li .p-k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-2);border-radius:3px;padding:2px 5px;flex:0 0 auto}
+.palette li .p-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.palette li .p-t b{color:var(--ink);font-weight:600}
+.palette li.aktif{background:var(--panel-2);color:var(--ink)}
+.palette li.aktif .p-k{color:var(--mint);border-color:rgba(143,227,192,.4)}
+.palette .kosong{padding:22px 16px;text-align:center;color:var(--muted);font-size:13px;font-family:var(--sans)}
+.palette-foot{display:flex;gap:14px;padding:9px 14px;border-top:1px solid var(--line-2);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.palette-foot kbd{font-family:var(--mono);border:1px solid var(--line-2);border-radius:3px;padding:1px 4px;margin-right:4px}
+
+/* ===== filter proyek ===== */
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.filter button{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;padding:5px 10px;border-radius:3px;border:1px solid var(--line-2);background:none;color:var(--muted);cursor:pointer;transition:.16s}
+.filter button:hover{color:var(--ink);border-color:var(--line)}
+.filter button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:#0b1410}
+.proj.sembunyi{display:none}
+
+/* ===== grafik bahasa ===== */
+.lang{margin:0 0 18px;padding:16px 18px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--panel)}
+.lang h3{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:400}
+.lang-baris{display:grid;grid-template-columns:78px 1fr 46px;align-items:center;gap:10px;margin-bottom:7px;font-family:var(--mono);font-size:10.5px}
+.lang-nama{display:block;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lang-track{display:block;height:5px;background:var(--line-2);border-radius:3px;overflow:hidden}
+.lang-fill{display:block;height:100%;background:var(--mint);width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.lang-baris:nth-child(3n) .lang-fill{background:var(--amber)}
+.lang-baris:nth-child(4n) .lang-fill{background:var(--clay)}
+.lang-num{display:block;text-align:right;color:var(--muted)}
+
+/* ===== skip link & seksi aktif ===== */
+.skip{position:absolute;left:-9999px;top:0;z-index:300;background:var(--mint);color:#0b1410;padding:10px 16px;font-family:var(--sans);font-size:13px;border-radius:0 0 5px 0}
+.skip:focus,.skip:focus-visible{left:0;outline-offset:-3px}
+.nav a.aktif{color:var(--ink)}
+.nav a.aktif::after{transform:scaleX(1)}
+
+/* ===== tanda awal (aria) ===== */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Zhabyan Rafnan Nur Qohharsya",
+  "givenName": "Zhabyan Rafnan",
+  "familyName": "Nur Qohharsya",
+  "jobTitle": "Mahasiswa Statistika dan Sains Data",
+  "description": "Mahasiswa Statistika dan Sains Data Universitas Negeri Semarang. Membangun dashboard dan alat baca data publik Indonesia.",
+  "url": "https://github.com/zhabyanrafnannq",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Universitas Negeri Semarang"
+  },
+  "knowsAbout": ["Statistika terapan","Statistika spasial","Analisis data","Python","R","Next.js","TypeScript","Visi komputer","Data publik Indonesia"],
+  "sameAs": [
+    "https://github.com/zhabyanrafnannq",
+    "https://www.kaggle.com/zhabyanrafnan01",
+    "https://nusantara-datahub.netlify.app"
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#atas">Lompat ke isi</a>
+
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+
+<header class="top">
+  <div class="progress" id="progress"></div>
+  <div class="wrap top-in">
+    <a class="mark" href="#atas">
+      <span class="mark-box">ZR</span>
+      <span class="mark-txt">Zhabyan Rafnan<small>statistika · sains data</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#catatan">Catatan</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <button class="tema" id="tema" type="button" aria-label="Ganti ke tema cerah" aria-pressed="false" title="Ganti tema">
+      <svg class="ikon-cerah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      <svg class="ikon-gelap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+    </button>
+    <button class="cari" id="cari" type="button" aria-label="Pencarian cepat" title="Pencarian cepat (Ctrl+K)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></svg>
+      <span class="cari-t">Cari</span>
+      <kbd>ctrl k</kbd>
+    </button>
+    <button class="tanya" data-open-chat>Tanya</button>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" id="atas">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker masuk">Profil · Universitas Negeri Semarang</p>
+        <h1 class="masuk"><span class="dekode dekode-target">Zhabyan Rafnan</span><br><em>Nur Qohharsya</em></h1>
+        <p class="lead masuk">Data resmi pemerintah sudah bertahun-tahun ada di internet, tapi jarang ada alat bacanya. Pekerjaan saya kebanyakan mengisi bagian itu.</p>
+        <p class="sub masuk">Dashboard gempa BMKG, pencarian katalog Satu Data, audit digit anggaran daerah, dan peta kemiskinan 514 kabupaten.</p>
+        <div class="actions masuk">
+          <a class="btn" href="#proyek">Lihat proyek</a>
+          <button class="btn ghost" data-open-chat>Tanya soal saya</button>
+        </div>
+        <p class="hero-hint masuk">Coba "python-nya sampai mana" atau "proyek favoritnya yang mana"</p>
+      </div>
+
+      <div class="masuk tunda">
+        <div class="card-id">
+          <h2>Kartu Profil <span>ID 2504220028</span></h2>
+          <figure class="shot">
+            <img src="data:image/jpeg;base64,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" alt="Zhabyan Rafnan, foto pribadi di depan display Pokemon" width="560" height="386">
+            <figcaption>Foto pribadi · 2026</figcaption>
+          </figure>
+          <dl class="rows">
+            <dt>Nama</dt><dd>Zhabyan Rafnan Nur Qohharsya</dd>
+            <dt>Prodi</dt><dd>Statistika dan Sains Data</dd>
+            <dt>Kampus</dt><dd>FMIPA, Universitas Negeri Semarang</dd>
+            <dt>Fokus</dt><dd>Data publik, statistika spasial, teks</dd>
+            <dt>Repo</dt><dd id="baris-repo">6 publik, 4 privat</dd>
+            <dt>Kaggle</dt><dd>2 kompetisi</dd>
+            <dt>Basis</dt><dd>Semarang, Jawa Tengah</dd>
+          </dl>
+          <p class="cardfoot"><span>Hak cipta EC002026095667</span><span>2026</span></p>
+          <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><path id="arc" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+            <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width=".8" opacity=".7"/>
+            <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width=".8" opacity=".5"/>
+            <text><textPath href="#arc" startOffset="0">UNNES · STATISTIKA DAN SAINS DATA · 2026 ·</textPath></text>
+          </svg>
+        </div>
+        <p class="cardnote">Isi kartu diambil dari repo publik, README, dan dokumen asli. Tidak ada angka yang dibulatkan.</p>
+      </div>
+    </div>
+
+    <dl class="strip reveal">
+      <div><b data-angka="6" id="angka-repo">6</b><span>repo publik, empat disimpan privat</span></div>
+      <div><b data-angka="514">514</b><span>kabupaten dan kota dianalisis secara spasial</span></div>
+      <div><b data-angka="747" data-sufiks=" rb">747 rb</b><span>dataset Satu Data bisa dicari dari satu kolom</span></div>
+      <div><b data-angka="11">11</b><span>repositori kampus dipanen untuk korpus skripsi</span></div>
+    </dl>
+  </section>
+
+  <section class="wrap sec" id="tentang">
+    <div class="sec-grid">
+      <div class="sec-label reveal">
+        <span class="num">01</span>
+        <h2>Tentang</h2>
+        <p>Kenapa data pemerintah, dan bagaimana cara kerjanya.</p>
+      </div>
+      <div class="body reveal">
+        <p class="lead-in">Kalau saya buka proyek saya sendiri, semuanya berputar di satu pertanyaan: <em>data resmi yang sudah dipublikasikan pemerintah itu sebenarnya bisa bilang apa?</em></p>
+        <p>Pertanyaan itu yang membuat saya menggarap <b>Nusantara DataHub</b>, dashboard Next.js yang menyatukan gempa BMKG, katalog Satu Data Indonesia, prakiraan cuaca Open-Meteo, dan glosarium 46 istilah statistik.</p>
+        <div class="fieldnote">
+          <span class="lbl">Catatan lapangan</span>
+          <p>Yang paling menyita waktu justru portalnya. Kadang balasannya HTTP 200 tapi isinya halaman kosong, jadi saya harus membedakan "memang tidak ada hasil" dari "servernya sedang bermasalah", lalu mengulang permintaan tanpa memasukkan hasil palsu ke cache.</p>
+        </div>
+        <p>Di jalur akademik, saya memakai Moran's I, LISA, dan regresi spasial untuk memetakan kemiskinan dan stunting di 514 kabupaten dan kota. Proyek lain menguji APBD dan dana desa dengan Hukum Benford untuk melihat daerah mana yang pola digitnya menyimpang. Dua-duanya berangkat dari materi kuliah, lalu saya bawa sampai jadi aplikasi Streamlit yang bisa dicoba orang lain.</p>
+        <p>Saya juga ikut Kaggle. Di NFL Big Data Bowl 2027 saya menyusun indeks kinematika dari data pelacakan 10 Hz untuk memprediksi tambahan YAC receiver, korelasinya 0,43 setelah disesuaikan urutan draft. Di Name That LLM saya mencoba menebak 18 model bahasa mana yang menulis sebuah paragraf, dan itu jauh lebih sulit daripada kelihatannya.</p>
+        <p>Ada juga korpus skripsi statistika se-Indonesia yang saya panen lewat OAI-PMH dari 11 repositori kampus: tren topik, kata kunci yang sering muncul bersamaan, dan seberapa banyak judul yang mirip antar kampus. Beberapa kampus menolak dengan 403 karena WAF, dan saya biarkan saja daripada dipaksa.</p>
+        <p>Saya belum merasa jago di satu bidang tertentu, dan untuk mahasiswa yang masih di tengah jalan menurut saya itu wajar. Yang saya cukup yakin: kalau ada data resmi yang belum punya alat baca, saya biasanya tidak tahan untuk membuatnya sendiri.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="keahlian">
+    <div class="sec-grid">
+      <div class="sec-label reveal">
+        <span class="num">02</span>
+        <h2>Keahlian</h2>
+        <p>Tanpa persentase. Tiap baris menyebut proyek tempat keahlian itu dipakai.</p>
+      </div>
+      <div class="reveal">
+        <div class="skills">
+          <div class="skill">
+            <h3>Statistika terapan <small>analisis</small></h3>
+            <p>Uji hipotesis (uji-t berpasangan, ANOVA, khi-kuadrat), uji asumsi, control chart, regresi, analisis klaster, deret waktu, Hukum Benford, dan statistika spasial lewat Moran's I, LISA, serta regresi spasial. <span class="ref">Dipakai di spatial-stats-id dan benford-apbd.</span></p>
+          </div>
+          <div class="skill">
+            <h3>Python <small>analisis dan aplikasi</small></h3>
+            <p><code>pandas</code> <code>numpy</code> <code>scipy</code> <code>statsmodels</code> <code>scikit-learn</code> <code>Streamlit</code>. Termasuk pekerjaan yang tidak kelihatan di hasil akhir: normalisasi payload API yang berubah, validasi respons, dan cache yang tidak boleh menyimpan hasil kosong.</p>
+          </div>
+          <div class="skill">
+            <h3>R <small>laporan</small></h3>
+            <p>R Markdown untuk laporan yang menggabungkan kode, output, dan narasi jadi satu dokumen Word atau PDF. Versi <code>.Rmd</code> dan <code>.tex</code>-nya ikut disimpan.</p>
+          </div>
+          <div class="skill">
+            <h3>Web dan antarmuka <small>frontend</small></h3>
+            <p>Next.js 15 (App Router, route handler sebagai proxy), TypeScript, React, Tailwind, Leaflet, PWA dengan service worker. Untuk alat kecil lebih suka satu file HTML tanpa build step.</p>
+          </div>
+          <div class="skill">
+            <h3>Data engineering kecil <small>harvesting</small></h3>
+            <p>Harvest metadata lewat OAI-PMH dengan resumption token, penyimpanan SQLite, harvest inkremental berbasis datestamp, deduplikasi, dan analisis co-occurrence kata kunci. Semuanya di <code>korpus-skripsi-statistika</code>.</p>
+          </div>
+          <div class="skill">
+            <h3>Basis data dan perkakas <small>perkakas</small></h3>
+            <p>MySQL untuk skema, join, dan fungsi agregasi. SPSS untuk ANOVA, uji lanjut, dan control chart. Git dan GitHub untuk semua proyek, ditambah dasar C++ dari tugas kuliah.</p>
+          </div>
+        </div>
+        <p class="learning"><b>Yang masih saya pelajari:</b> deep learning untuk computer vision, karena proyek BISINDO dan deteksi kantuk masih bertumpu pada MediaPipe dan geometri. Saya juga sedang membenahi cara menulis metodologi supaya laporan tidak cuma berisi hasil.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="proyek">
+    <div class="sec-grid">
+      <div class="sec-label reveal">
+        <span class="num">03</span>
+        <h2>Proyek</h2>
+        <p>Kartu kurasi, ditambah repo publik yang ditarik langsung dari GitHub.</p>
+      </div>
+      <div class="proyek-kanan">
+      <p class="live" id="live" aria-live="polite">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="live-teks">memuat repo dari GitHub</span>
+        <button type="button" class="live-btn" id="live-segarkan">segarkan</button>
+      </p>
+      <div class="filter" role="group" aria-label="Saring proyek">
+        <button type="button" data-saring="semua" aria-pressed="true">semua</button>
+        <button type="button" data-saring="aplikasi" aria-pressed="false">aplikasi</button>
+        <button type="button" data-saring="statistik" aria-pressed="false">statistik</button>
+        <button type="button" data-saring="kaggle" aria-pressed="false">kaggle</button>
+        <button type="button" data-saring="alat" aria-pressed="false">alat</button>
+        <button type="button" data-saring="baru" aria-pressed="false">dari github</button>
+      </div>
+      <div class="lang" id="lang" hidden>
+        <h3>Bahasa di repo publik <span id="lang-jml"></span></h3>
+        <div id="lang-isi"></div>
+      </div>
+      <div class="pgrid">
+
+        <article class="proj feature gradient-border" data-repo="nusantara-datahub">
+          <div>
+            <div class="idx"><span><span class="dot"></span>01 · aplikasi</span><span>live</span></div>
+            <h3>Nusantara DataHub</h3>
+            <p class="stack">Next.js 15 · TypeScript · Leaflet · Netlify</p>
+            <p class="desc">Empat sumber data pemerintah dalam satu dashboard: gempa BMKG dengan analitik 90 hari, pencarian 747 ribu dataset Satu Data lengkap dengan filter facet dan ekspor CSV, prakiraan cuaca seluruh kota dan kabupaten, glosarium statistik. Semua permintaan lewat proxy server dengan cache ber-TTL dan single-flight, dan ada 12 unit test yang jalan tanpa jaringan.</p>
+            <div class="plinks">
+              <a href="https://nusantara-datahub.netlify.app" target="_blank" rel="noopener">Demo</a>
+              <a href="https://github.com/zhabyanrafnannq/nusantara-datahub" target="_blank" rel="noopener">Repo</a>
+              <button data-q="Ceritakan soal Nusantara DataHub">Tanya bagian ini</button>
+            </div>
+          </div>
+          <div class="flow" aria-hidden="true">
+            <div class="srcs">
+              <span class="srclbl">tiga sumber</span>
+              <div class="node"><b>BMKG</b><span>gempa</span></div>
+              <div class="node"><b>Satu Data</b><span>747 rb dataset</span></div>
+              <div class="node"><b>Open-Meteo</b><span>cuaca</span></div>
+            </div>
+            <div class="arrow">↓</div>
+            <div class="node rangka"><b>proxy + cache</b><span>TTL · single-flight</span></div>
+            <div class="arrow">↓</div>
+            <div class="node"><b>dashboard</b><span>4 modul</span></div>
+          </div>
+        </article>
+
+        <article class="proj" data-repo="spatial-stats-id">
+          <div class="idx"><span><span class="dot amber"></span>02 · statistik</span><span>2026</span></div>
+          <h3>spatial-stats-id</h3>
+          <p class="stack">Python · statsmodels · Streamlit</p>
+          <p class="desc">Statistik spasial untuk 514 kabupaten dan kota: Moran's I, klaster LISA, dan regresi spasial pada kemiskinan serta stunting. Data BPS 2022 dan SSGI 2022, geometri wilayah dari BIG.</p>
+          <div class="plinks">
+            <a href="https://github.com/zhabyanrafnannq/spatial-stats-id" target="_blank" rel="noopener">Repo</a>
+            <button data-q="Apa itu spatial-stats-id?">Tanya bagian ini</button>
+          </div>
+        </article>
+
+        <article class="proj" data-repo="benford-apbd">
+          <div class="idx"><span><span class="dot amber"></span>03 · statistik</span><span>2026</span></div>
+          <h3>benford-apbd</h3>
+          <p class="stack">Python · pandas · Streamlit</p>
+          <p class="desc">Uji Hukum Benford untuk APBD dan dana desa dari portal DJPK Kemenkeu: unduh data, uji sebaran digit pertama, peringkat simpangan per daerah, lalu laporan dan dashboard.</p>
+          <div class="plinks">
+            <a href="https://github.com/zhabyanrafnannq/benford-apbd" target="_blank" rel="noopener">Repo</a>
+            <button data-q="Apa itu benford-apbd?">Tanya bagian ini</button>
+          </div>
+        </article>
+
+        <article class="proj" data-repo="korpus-skripsi-statistika">
+          <div class="idx"><span><span class="dot mute"></span>04 · korpus</span><span>privat</span></div>
+          <h3>korpus-skripsi-statistika</h3>
+          <p class="stack">Python · OAI-PMH · SQLite</p>
+          <p class="desc">Panen metadata skripsi statistika dari 11 repositori kampus lewat OAI-PMH, lalu analisis tren topik, jaringan kata kunci, dan indeks kemiripan judul antar kampus. Harvest berikutnya hanya mengambil record baru.</p>
+          <div class="plinks">
+            <button data-q="Apa itu korpus-skripsi-statistika?">Tanya bagian ini</button>
+          </div>
+        </article>
+
+        <article class="proj" data-repo="nfl-big-data-bowl-2027">
+          <div class="idx"><span><span class="dot clay"></span>05 · kaggle</span><span>privat</span></div>
+          <h3>NFL Big Data Bowl 2027</h3>
+          <p class="stack">Python · tracking 10 Hz</p>
+          <p class="desc">Indeks kinematika dari drill Gauntlet untuk memprediksi tambahan YAC receiver. Korelasi 0,43 setelah disesuaikan urutan draft, dan indeksnya masih memberi sinyal untuk pemain yang memilih tidak ikut uji 3-cone atau shuttle.</p>
+          <div class="plinks">
+            <button data-q="Ceritakan proyek NFL-nya">Tanya bagian ini</button>
+          </div>
+        </article>
+
+        <article class="proj" data-repo="name-that-llm">
+          <div class="idx"><span><span class="dot clay"></span>06 · kaggle</span><span>privat</span></div>
+          <h3>Name That LLM</h3>
+          <p class="stack">Jupyter · scikit-learn</p>
+          <p class="desc">Klasifikasi 18 model bahasa dari potongan teks yang mereka tulis. Kompetisi berbasis kode, jadi seluruh pipeline harus jalan di dalam notebook. Skor bertahan di sekitar 0,68 di public leaderboard, sementara puncaknya 0,75.</p>
+          <div class="plinks">
+            <button data-q="Apa itu Name That LLM?">Tanya bagian ini</button>
+          </div>
+        </article>
+
+        <article class="proj" data-repo="dashboard-kehadiran-nyc">
+          <div class="idx"><span><span class="dot"></span>07 · aplikasi</span><span>kelompok</span></div>
+          <h3>Dashboard Kehadiran NYC</h3>
+          <p class="stack">Streamlit · 277 ribu baris</p>
+          <p class="desc">Kehadiran siswa sekolah negeri New York 2018–2019: tren bulanan, perbedaan antar borough, deteksi hari tidak normal, dan peringkat sekolah. Proyek kelompok Big Data dan Basis Data, Kelompok 07.</p>
+          <div class="plinks">
+            <a href="https://github.com/zhabyanrafnannq/dashboard-kehadiran-nyc" target="_blank" rel="noopener">Repo</a>
+            <button data-q="Proyek dashboard NYC itu apa?">Tanya bagian ini</button>
+          </div>
+        </article>
+
+        <article class="proj" data-repo="bike-sharing-dashboard">
+          <div class="idx"><span><span class="dot"></span>08 · aplikasi</span><span>kelas</span></div>
+          <h3>Bike Sharing Dashboard</h3>
+          <p class="stack">Streamlit · matplotlib</p>
+          <p class="desc">Submission kelas analisis data Dicoding: pola permintaan sewa sepeda 2011–2012 berdasarkan jam dan cuaca, ditambah analisis klaster manual tanpa library clustering.</p>
+          <div class="plinks">
+            <a href="https://github.com/zhabyanrafnannq/bike-sharing-dashboard" target="_blank" rel="noopener">Repo</a>
+            <button data-q="Dashboard bike sharing itu tugas apa?">Tanya bagian ini</button>
+          </div>
+        </article>
+
+        <article class="proj" data-repo="statkit">
+          <div class="idx"><span><span class="dot mute"></span>09 · alat</span><span>privat</span></div>
+          <h3>StatKit</h3>
+          <p class="stack">HTML satu file · PWA</p>
+          <p class="desc">Kalkulator statistik sekitar 58 KB yang jalan tanpa internet: deskriptif, uji-t, khi-kuadrat, ANOVA, regresi, plus tabel distribusi t, z, F, dan χ². Mesin hitungnya diuji di Node sebelum disuntik ke template.</p>
+          <div class="plinks">
+            <button data-q="StatKit itu apa?">Tanya bagian ini</button>
+          </div>
+        </article>
+
+        <article class="proj" data-repo="computer-vision">
+          <div class="idx"><span><span class="dot clay"></span>10 · visi komputer</span><span>lokal</span></div>
+          <h3>Computer Vision</h3>
+          <p class="stack">OpenCV · MediaPipe · CPU saja</p>
+          <p class="desc">Penerjemah isyarat BISINDO ke teks, deteksi kantuk berbasis Eye Aspect Ratio, pengenalan ekspresi wajah, dan deteksi wajah Haar Cascade. Semuanya diuji di laptop kelas bawah tanpa TensorFlow atau PyTorch.</p>
+          <div class="plinks">
+            <button data-q="Proyek computer vision-nya apa saja?">Tanya bagian ini</button>
+          </div>
+        </article>
+
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="catatan">
+    <div class="sec-grid">
+      <div class="sec-label reveal">
+        <span class="num">04</span>
+        <h2>Catatan</h2>
+        <p>Hal yang tercatat di luar repo, beserta nomornya kalau ada.</p>
+      </div>
+      <ul class="tl reveal">
+        <li>
+          <span class="when">2026 · hak cipta</span>
+          <b>Karya tulis tercatat sebagai ciptaan</b>
+          <span>"Evaluating the Impact of Car Free Day on Air Quality Using Paired Sample T-Test", nomor EC002026095667, pemegang hak cipta UNNES. Ditulis bertim.</span>
+        </li>
+        <li>
+          <span class="when">2026 · kuliah</span>
+          <b>Penanggung jawab keuangan CabJam</b>
+          <span>Usaha selai kubis kelompok 16 mata kuliah Kewirausahaan. Mencatat biaya bahan, menetapkan harga, menghitung laba per produksi, dari produksi perdana September 2026 sampai Gelar Karya MIPA.</span>
+        </li>
+        <li>
+          <span class="when">2026 · lapangan</span>
+          <b>Survei KKMP di Cepoko</b>
+          <span>Menyusun angket, mengambil data ke responden, lalu mengolah dan menuliskan hasilnya jadi laporan.</span>
+        </li>
+        <li>
+          <span class="when">2026 · kompetisi</span>
+          <b>Dua kompetisi Kaggle</b>
+          <span>NFL Big Data Bowl 2027 jalur University Track dan Name That LLM. Tidak ada medali yang diklaim di halaman ini.</span>
+        </li>
+        <li>
+          <span class="when">2026 · magang</span>
+          <b>Magang mandiri</b>
+          <span>Dijalani sebagai inisiatif sendiri tanpa rekognisi mata kuliah. Nama mitranya tidak dicantumkan di halaman publik ini; bisa diminta langsung.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="kontak">
+    <div class="sec-grid">
+      <div class="sec-label reveal">
+        <span class="num">05</span>
+        <h2>Kontak</h2>
+        <p>Email dan nomor telepon tidak dipasang di halaman publik. Bisa diminta lewat kanal ini.</p>
+      </div>
+      <div class="reveal">
+        <div class="clinks">
+          <a class="clink" href="https://github.com/zhabyanrafnannq" target="_blank" rel="noopener">
+            <span>GitHub</span><b>zhabyanrafnannq</b><i>↗</i>
+          </a>
+          <a class="clink" href="https://www.kaggle.com/zhabyanrafnan01" target="_blank" rel="noopener">
+            <span>Kaggle</span><b>zhabyanrafnan01</b><i>↗</i>
+          </a>
+          <a class="clink" href="https://nusantara-datahub.netlify.app" target="_blank" rel="noopener">
+            <span>Demo</span><b>nusantara-datahub.netlify.app</b><i>↗</i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Zhabyan Rafnan Nur Qohharsya<br><span class="mono">Statistika dan Sains Data · FMIPA UNNES</span></p>
+    <p>Satu file HTML tanpa framework.<br>Asisten tanya jawabnya jalan di browser, tanpa mengirim data ke server.</p>
+  </div>
+</footer>
+
+<button class="fab" id="fab" data-open-chat>
+  <span class="pulse" aria-hidden="true"></span>
+  Tanya soal saya
+</button>
+
+<section class="chat" id="chat" hidden aria-label="Tanya jawab soal profil">
+  <div class="chat-head">
+    <div>
+      <b>Tanya soal Zhabyan</b>
+      <span class="subhead">43 catatan · jalan tanpa internet</span>
+    </div>
+    <button class="chat-close" id="chat-close" aria-label="Tutup">×</button>
+  </div>
+  <div class="log" id="log" role="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="askrow" id="ask">
+    <textarea id="q" rows="1" placeholder="Tulis pertanyaan, misalnya soal proyek" aria-label="Pertanyaan"></textarea>
+    <button type="submit">Kirim</button>
+  </form>
+  <p class="fine">Bukan model bahasa. Pertanyaan dicocokkan dengan catatan profil di halaman ini, tanpa API dan tanpa data keluar dari browser.</p>
+</section>
+
+<noscript>
+  <div class="wrap" style="padding:24px;border-top:1px solid var(--line)">
+    <p>Asisten tanya jawab butuh JavaScript. Isi profilnya tetap bisa dibaca tanpa JavaScript.</p>
+  </div>
+</noscript>
+
+<script>
+/* core.js — basis data profil + mesin pencocokan pertanyaan.
+   Tanpa DOM, tanpa jaringan. Dipakai di browser (inline) dan di Node (tes). */
+
+const KB = [
+  {
+    id: "sapaan",
+    q: "Halo",
+    tags: ["halo", "hai", "hi", "pagi", "siang", "malam", "assalam", "permisi", "tes", "test", "mulai"],
+    a: `Halo. Saya bisa menjawab soal proyek, keahlian teknis, kuliah, kompetisi, dan karya yang tercatat di halaman ini. Mau mulai dari proyek, atau dari keahlian?`
+  },
+  {
+    id: "identitas",
+    q: "Zhabyan itu siapa?",
+    tags: ["siapa zhabyan", "profil", "profilnya", "profil saya", "tentang", "biodata", "nama lengkap", "zhabyan", "byan", "perkenalan", "dirimu"],
+    a: `Zhabyan Rafnan Nur Qohharsya, mahasiswa Program Studi Statistika dan Sains Data, FMIPA Universitas Negeri Semarang. Sebagian besar pekerjaannya berputar di data publik Indonesia: gempa BMKG, katalog Satu Data, statistik daerah BPS, dan anggaran daerah dari DJPK. Kode dan proyeknya ada di <a href="https://github.com/zhabyanrafnannq" target="_blank" rel="noopener">github.com/zhabyanrafnannq</a>.`
+  },
+  {
+    id: "kampus",
+    q: "Kuliah di mana?",
+    tags: ["kuliah", "kampus", "unnes", "universitas", "prodi", "jurusan", "studi", "nim", "fakultas", "semester"],
+    a: `Di Universitas Negeri Semarang, Program Studi Statistika dan Sains Data, Fakultas Matematika dan Ilmu Pengetahuan Alam. NIM 2504220028. Prodi ini yang membuat banyak proyeknya berhenti di pertanyaan yang sama: data resmi ini sebenarnya bisa bilang apa.`
+  },
+  {
+    id: "domisili",
+    q: "Tinggal di mana?",
+    tags: ["tinggal", "domisili", "asal", "rumah", "alamat", "kota", "semarang", "tuntang"],
+    a: `Kuliah di Semarang, domisili di kawasan Tuntang, Kabupaten Semarang. Alamat lengkap dan nomor telepon tidak dipasang di halaman publik ini; untuk keperluan resmi bisa diminta langsung.`
+  },
+  {
+    id: "bahasa",
+    q: "Pakai bahasa pemrograman apa?",
+    tags: ["bahasa pemrograman", "programming", "stack", "teknologi", "tools", "perkakas", "software", "aplikasi apa"],
+    a: `Python untuk analisis dan aplikasi Streamlit, R untuk laporan R Markdown, TypeScript dan JavaScript untuk antarmuka Next.js, SQL untuk MySQL, dan C++ sebatas tugas kuliah. Untuk perhitungan statistik klasik juga memakai SPSS.`
+  },
+  {
+    id: "python",
+    q: "Python-nya sampai mana?",
+    tags: ["python", "pandas", "numpy", "scikit", "statsmodels", "streamlit", "matplotlib", "analisis data python"],
+    a: `Python dipakai harian: pandas untuk wrangling, statsmodels untuk regresi dan uji, scikit-learn untuk model, matplotlib untuk grafik, Streamlit untuk aplikasi. Bagian yang paling sering menyita waktu justru bukan modeling, tapi membersihkan payload API yang formatnya berubah dan memastikan hasil kosong tidak ikut tersimpan di cache.`
+  },
+  {
+    id: "r",
+    q: "Bisa R?",
+    tags: ["r", "rstudio", "rmarkdown", "r markdown", "rmd", "laporan r"],
+    a: `Bisa. R dipakai untuk analisis dan terutama untuk laporan: R Markdown dijalankan sehingga kode, output, dan narasi jadi satu dokumen Word atau PDF, dan versi .Rmd maupun .tex-nya ikut disimpan. Laporan praktikum komputasi statistika disusun dengan cara ini.`
+  },
+  {
+    id: "web",
+    q: "Bisa bikin website?",
+    tags: ["web", "website", "frontend", "nextjs", "react", "typescript", "javascript", "html", "css", "tailwind", "pwa"],
+    a: `Bisa. Nusantara DataHub dibangun dengan Next.js 15, TypeScript, Tailwind, dan Leaflet untuk peta, lengkap dengan PWA. Untuk alat kecil yang harus jalan tanpa internet, dia lebih suka satu file HTML tanpa build step, seperti StatKit.`
+  },
+  {
+    id: "metode",
+    q: "Statistika apa saja yang pernah dipakai?",
+    tags: ["metode", "statistika", "uji hipotesis", "anova", "khi kuadrat", "chi square", "regresi", "uji t", "asumsi", "control chart", "klaster", "clustering", "deret waktu", "time series"],
+    a: `Uji hipotesis (uji-t berpasangan, ANOVA, khi-kuadrat), uji asumsi, control chart, regresi, analisis klaster, pemodelan deret waktu dengan Random Forest, Hukum Benford, dan statistika spasial lewat Moran's I, LISA, serta regresi spasial. Semuanya pernah dipakai di proyek atau laporan yang ada di repositori, bukan cuma di kelas.`
+  },
+  {
+    id: "daftar-proyek",
+    q: "Proyeknya apa saja?",
+    tags: ["proyek", "project", "repo", "repositori", "portofolio", "karya", "github", "apa saja yang dibuat", "hasil kerja", "project", "portfolio", "project apa saja"],
+    a: `Ada sepuluh proyek kurasi di halaman ini, ditambah repo publik terbaru yang ditarik langsung dari GitHub saat halaman dibuka. Yang paling besar: <b>Nusantara DataHub</b> (dashboard data publik, Next.js), <b>spatial-stats-id</b> (analisis spasial 514 kabupaten/kota), <b>benford-apbd</b> (audit digit APBD dan dana desa), <b>korpus-skripsi-statistika</b> (panen metadata 11 repositori kampus), dua proyek Kaggle, dashboard kehadiran sekolah NYC, dashboard bike sharing, dan StatKit. Tautan repo publiknya ada di <a href="https://github.com/zhabyanrafnannq" target="_blank" rel="noopener">GitHub</a>; empat proyek kurasi bersifat privat dan tidak dipasang tautannya.`
+  },
+  {
+    id: "nusantara",
+    q: "Ceritakan soal Nusantara DataHub",
+    tags: ["nusantara", "datahub", "data hub", "satu data", "bmkg", "gempa", "cuaca", "open-meteo", "katalog", "glosarium", "netlify", "dashboard data publik"],
+    a: `Satu dashboard untuk empat sumber data pemerintah: gempa BMKG dengan analitik 90 hari, katalog Satu Data Indonesia (sekitar 747 ribu dataset, dengan filter facet dan ekspor CSV), prakiraan cuaca Open-Meteo untuk seluruh kota dan kabupaten, serta glosarium 46 istilah statistik. Yang paling menyita waktu justru portal datanya: kadang membalas HTTP 200 tapi isinya halaman kosong, dan hasil seperti itu harus dibedakan dari "memang tidak ada data" sebelum diulang atau disimpan. Semua permintaan lewat proxy server dengan cache ber-TTL dan single-flight, dan ada 12 unit test yang jalan tanpa jaringan. <a href="https://nusantara-datahub.netlify.app" target="_blank" rel="noopener">Buka demonya</a>.`
+  },
+  {
+    id: "benford",
+    q: "Apa itu benford-apbd?",
+    tags: ["benford", "apbd", "dana desa", "anggaran", "djpk", "audit", "fraud", "digit", "kemenkeu", "korupsi"],
+    a: `Uji Hukum Benford untuk anggaran daerah. Proyek ini mengunduh data APBD dan dana desa dari portal DJPK Kemenkeu, menguji sebaran digit pertama, lalu memberi peringkat daerah yang pola digitnya paling menyimpang. Hasilnya disajikan sebagai laporan dan dashboard Streamlit. Sifatnya penyaringan awal untuk melihat daerah mana yang layak diperiksa lebih jauh, bukan tuduhan.`
+  },
+  {
+    id: "spatial",
+    q: "Apa itu spatial-stats-id?",
+    tags: ["spasial", "spatial", "moran", "lisa", "peta", "kemiskinan", "stunting", "wilayah", "kabupaten", "sig", "geospasial"],
+    a: `Analisis spasial untuk 514 kabupaten dan kota: Moran's I untuk melihat autokorelasi, klaster LISA untuk menemukan wilayah yang berkumpul dengan nilai serupa, dan regresi spasial untuk kemiskinan serta stunting. Datanya BPS 2022 dan SSGI 2022, geometri wilayahnya diturunkan dari BIG, dan hasilnya bisa dijelajahi lewat Streamlit.`
+  },
+  {
+    id: "korpus",
+    q: "Apa itu korpus-skripsi-statistika?",
+    tags: ["korpus", "skripsi", "oai", "oai-pmh", "repositori kampus", "judul skripsi", "metadata", "sqlite", "harvest", "tren topik", "co-occurrence"],
+    a: `Proyek panen metadata skripsi statistika dari 11 repositori kampus memakai OAI-PMH, protokol resmi yang menyediakan XML terstruktur dengan resumption token, jadi tidak perlu membongkar HTML. Datanya masuk ke SQLite secara inkremental, lalu dianalisis untuk tren topik, jaringan kata kunci yang sering muncul bersamaan, dan indeks kemiripan judul antar kampus. Beberapa kampus membalas 403 karena WAF, dan itu dibiarkan, bukan dipaksa.`
+  },
+  {
+    id: "nfl",
+    q: "Ceritakan proyek NFL-nya",
+    tags: ["nfl", "big data bowl", "bdb", "yac", "receiver", "sepak bola amerika", "tracking", "kinematika", "gauntlet", "kaggle nfl"],
+    a: `Ikut NFL Big Data Bowl 2027 jalur University Track. Yang dibangun adalah indeks kinematika dari drill Gauntlet berkecepatan 10 Hz untuk memprediksi tambahan YAC seorang receiver. Korelasinya 0,43 setelah disesuaikan urutan draft, dan indeks ini masih memberi sinyal untuk pemain yang memilih tidak ikut uji 3-cone atau shuttle.`
+  },
+  {
+    id: "ntl",
+    q: "Apa itu Name That LLM?",
+    tags: ["name that llm", "llm", "tebak model", "balanced accuracy", "klasifikasi teks", "18 model", "kaggle llm"],
+    a: `Kompetisi Kaggle untuk menebak tulisan 18 model bahasa berasal dari model yang mana. Metriknya balanced accuracy, dan kompetisinya berbasis kode sehingga seluruh pipeline harus jalan di dalam notebook. Bagian sulitnya bukan menebak model yang gayanya khas, tapi memisahkan model satu keluarga yang menulis dengan pola hampir sama.`
+  },
+  {
+    id: "nyc",
+    q: "Proyek dashboard NYC itu apa?",
+    tags: ["nyc", "new york", "kehadiran", "sekolah", "attendance", "277", "big data", "borough", "tugas kelompok"],
+    a: `Dashboard kehadiran siswa sekolah negeri New York 2018–2019 dari 277 ribu baris data NYC Open Data: tren bulanan, perbedaan antar borough, deteksi hari yang tidak normal, dan peringkat sekolah. Proyek kelompok mata kuliah Big Data dan Basis Data, dikerjakan tim Kelompok 07 dengan Streamlit.`
+  },
+  {
+    id: "bike",
+    q: "Dashboard bike sharing itu tugas apa?",
+    tags: ["bike", "sepeda", "bike sharing", "dicoding", "submission", "tugas dicoding", "analisis data dicoding"],
+    a: `Submission kelas analisis data Dicoding: pola permintaan sewa sepeda 2011–2012 berdasarkan jam dan cuaca, ditambah analisis klaster manual tanpa library clustering. Struktur notebooknya mengikuti template penilaian: pertanyaan bisnis, wrangling, EDA, visualisasi, lalu kesimpulan.`
+  },
+  {
+    id: "statkit",
+    q: "StatKit itu apa?",
+    tags: ["statkit", "kalkulator", "offline", "pwa kalkulator", "satu file", "tanpa internet"],
+    a: `Kalkulator statistik satu file HTML sekitar 58 KB yang jalan tanpa internet: statistik deskriptif, uji-t, khi-kuadrat, ANOVA, regresi, plus tabel distribusi t, z, F, dan χ². Mesin hitungnya dipisah di core.js, disuntik ke template saat build, lalu diuji di Node. Bisa dipasang ke home screen sebagai PWA.`
+  },
+  {
+    id: "cv",
+    q: "Proyek computer vision-nya apa saja?",
+    tags: ["computer vision", "opencv", "mediapipe", "bisindo", "isyarat", "kantuk", "wajah", "ekspresi", "webcam", "haar", "ear"],
+    a: `Empat proyek yang semuanya jalan di CPU laptop kelas bawah (i3 generasi 12, RAM 8 GB), tanpa TensorFlow atau PyTorch: penerjemah isyarat BISINDO ke teks, deteksi kantuk berbasis Eye Aspect Ratio dari Face Landmarker, pengenalan ekspresi wajah, dan deteksi wajah dengan Haar Cascade. Batasannya jelas: ini pendekatan geometri dan model siap pakai, bukan model yang dilatih sendiri.`
+  },
+  {
+    id: "kaggle",
+    q: "Prestasi Kaggle-nya apa?",
+    tags: ["kaggle", "kompetisi", "lomba", "leaderboard", "skor", "peringkat", "competition", "medali"],
+    a: `Dua kompetisi yang serius diikuti: NFL Big Data Bowl 2027 (University Track) dengan korelasi 0,43 setelah penyesuaian draft, dan Name That LLM dengan metrik balanced accuracy. Di Name That LLM skornya bertahan di sekitar 0,68 di public leaderboard, sementara puncak leaderboard ada di kisaran 0,75. Tidak ada medali yang diklaim di halaman ini.`
+  },
+  {
+    id: "haki",
+    q: "Sertifikat atau karya tulisnya apa?",
+    tags: ["sertifikat", "hak cipta", "haki", "karya tulis", "car free day", "polusi", "kualitas udara", "uji t berpasangan", "penghargaan", "prestasi"],
+    a: `Ada karya tulis berjudul "Evaluating the Impact of Car Free Day on Air Quality Using Paired Sample T-Test" yang tercatat sebagai ciptaan di Kemenkumham dengan nomor EC002026095667 dan pemegang hak cipta UNNES. Isinya uji-t berpasangan untuk membandingkan kualitas udara pada hari Car Free Day dan hari biasa. Penulisnya tim, bukan satu orang.`
+  },
+  {
+    id: "cabjam",
+    q: "Pengalaman di luar data apa?",
+    tags: ["usaha", "bisnis", "jualan", "selai", "kubis", "cabjam", "kewirausahaan", "keuangan", "wirausaha", "startup kampus"],
+    a: `Jadi penanggung jawab keuangan pada CabJam, usaha selai kubis kelompok 16 mata kuliah Kewirausahaan. Mulai dari produksi perdana September 2026 sampai penjualan di Gelar Karya MIPA Semarang. Tugasnya mencatat biaya bahan, menetapkan harga, dan menghitung laba per produksi, lalu memakainya untuk menyesuaikan takaran gula setelah masukan pembeli pertama.`
+  },
+  {
+    id: "survei",
+    q: "Pernah kerja lapangan?",
+    tags: ["survei", "survey", "lapangan", "kkmp", "angket", "kuesioner", "responden", "wawancara", "cepoko"],
+    a: `Pernah, lewat survei KKMP di Cepoko. Mulai dari menyusun angket, mengambil data ke responden, sampai mengolah dan menuliskan hasilnya jadi laporan. Pengalaman ini yang membuat dia terbiasa dengan data yang tidak rapi, karena isian lapangan jarang sesuai rencana awal.`
+  },
+  {
+    id: "tim",
+    q: "Bisa kerja tim?",
+    tags: ["tim", "kelompok", "kolaborasi", "teamwork", "kerja sama", "organisasi", "kepemimpinan"],
+    a: `Semua proyek besar di halaman ini punya unsur tim. Dashboard NYC dikerjakan Kelompok 07, karya tulis Car Free Day ditulis beberapa orang, CabJam dikelola empat anggota dengan pembagian tugas tertulis, dan survei Cepoko dikerjakan bersama. Di CabJam perannya sebagai penanggung jawab keuangan, bukan ketua.`
+  },
+  {
+    id: "magang",
+    q: "Bisa diajak magang?",
+    tags: ["magang", "internship", "intern", "kerja", "lowongan", "rekrut", "hire", "ketersediaan", "available", "kontrak", "part time", "remote"],
+    a: `Untuk ketersediaan magang, tanggal mulai, dan skema kerja, halaman ini tidak menyimpannya, jadi sebaiknya ditanyakan langsung. Yang bisa dinilai dari sini: repo publik yang bisa dibaca, aplikasi yang bisa dibuka, dan laporan yang bisa diminta. Pengalaman lapangan sudah ada lewat survei dan magang mandiri.`
+  },
+  {
+    id: "kontak",
+    q: "Bagaimana cara menghubungi?",
+    tags: ["kontak", "email", "hubungi", "linkedin", "whatsapp", "wa", "nomor", "telepon", "dm", "sosmed", "instagram", "menghubungi", "cara kontak", "kontaknya"],
+    a: `Lewat GitHub <a href="https://github.com/zhabyanrafnannq" target="_blank" rel="noopener">zhabyanrafnannq</a> atau Kaggle <a href="https://www.kaggle.com/zhabyanrafnan01" target="_blank" rel="noopener">zhabyanrafnan01</a>. Alamat email dan nomor telepon sengaja tidak dipasang di halaman publik ini; kalau dibutuhkan untuk keperluan resmi, bisa diminta langsung.`
+  },
+  {
+    id: "riset",
+    q: "Riset atau skripsinya soal apa?",
+    tags: ["skripsi", "tesis", "riset", "penelitian", "thesis", "topik penelitian", "arah penelitian", "risetnya", "penelitiannya", "penelitian apa"],
+    a: `Arah riset yang sedang dijalani ada dua: statistika spasial dan analisis korpus teks. Jejaknya kelihatan di spatial-stats-id (Moran's I, LISA, regresi spasial) dan korpus-skripsi-statistika (harvest metadata, tren topik, kemiripan judul). Judul final skripsi belum dipasang di halaman ini.`
+  },
+  {
+    id: "motivasi",
+    q: "Kenapa tertarik data publik?",
+    tags: ["motivasi", "tertarik", "minat", "alasan", "tujuan", "visi", "misi", "data pemerintah", "suka data publik", "kenapa suka", "tertarik data", "motivasi"],
+    a: `Karena datanya sudah ada dan sudah dibayar publik, tapi sering berhenti sebagai tabel yang tidak dibuka siapa pun. Pemerintah punya gempa BMKG, katalog Satu Data, statistik BPS, dan angka APBD; yang jarang ada alat bacanya. Jadi sebagian besar proyeknya adalah pekerjaan kecil untuk menutup jarak itu, satu dashboard per waktu.`
+  },
+  {
+    id: "tantangan",
+    q: "Apa bagian tersulit dari proyek-proyeknya?",
+    tags: ["sulit", "tantangan", "kendala", "hambatan", "kesulitan", "masalah", "error", "gagal", "kegagalan", "tersulit", "paling sulit", "kesulitannya"],
+    a: `Bagian tersulit hampir selalu data mentahnya, bukan modelnya. Portal Satu Data kadang membalas HTTP 200 dengan halaman kosong, BMKG mengubah bentuk payload, dan repositori kampus memblokir klien non-browser dengan 403. Menyelesaikan itu butuh validasi respons, cache yang tidak menyimpan hasil palsu, dan keberanian untuk menyerah pada sumber yang memang menolak.`
+  },
+  {
+    id: "favorit",
+    q: "Proyek favoritnya yang mana?",
+    tags: ["proyek favorit", "proyek paling suka", "paling suka", "proyek paling bagus", "kebanggaan", "proyek terbaik"],
+    a: `Kalau dilihat dari berapa lama digarap, Nusantara DataHub. Kalau dilihat dari yang paling cepat memberi kejutan, benford-apbd, karena pola digit anggaran daerah bisa menunjukkan hal yang tidak kelihatan di tabel biasa. Korpus skripsi juga dianggap paling aneh sekaligus menyenangkan, karena memanen metadata 11 kampus bukan pekerjaan yang biasa dikerjakan mahasiswa.`
+  },
+  {
+    id: "kelemahan",
+    q: "Apa kelemahannya?",
+    tags: ["kelemahan", "kekurangan", "weakness", "belum bisa", "keterbatasan", "limitasi", "gap"],
+    a: `Belum punya satu bidang yang benar-benar dalam. Model machine learning-nya masih sebatas memakai model siap pakai dan validasi sederhana, belum pernah melatih model besar dari nol. Penulisan metodologi juga masih diperbaiki, karena laporan sering terlalu cepat ke hasil tanpa menjelaskan kenapa metodenya dipilih.`
+  },
+  {
+    id: "kekuatan",
+    q: "Kenapa harus memilih dia?",
+    tags: ["kelebihan", "kekuatan", "strength", "kenapa pilih", "nilai jual", "beda dengan", "unggulan", "keunikan", "pilih", "pilih dia", "direkrut", "memilih", "alasan memilih", "bisa apa saja", "bisa apa"],
+    a: `Yang bisa dicek tanpa percaya kata-kata: enam repo publik yang jalan, satu dashboard yang live di internet, laporan yang bisa dibaca, dan angka yang bisa diverifikasi di README masing-masing. Yang biasanya jarang dimiliki mahasiswa tingkat ini adalah kebiasaan menyelesaikan proyek sampai jadi aplikasi yang bisa dibuka orang lain, bukan berhenti di notebook.`
+  },
+  {
+    id: "opendata",
+    q: "Data apa saja yang pernah dipakai?",
+    tags: ["data publik", "open data", "sumber data", "bps", "djpk", "bmkg", "ssgi", "big", "kemenkes", "data indonesia", "dataset"],
+    a: `BMKG untuk gempa, Satu Data Indonesia untuk katalog dataset, Open-Meteo untuk cuaca, BPS 2022 untuk statistik daerah, SSGI 2022 Kemenkes untuk stunting, DJPK Kemenkeu untuk APBD dan dana desa, geometri wilayah dari BIG, USGS untuk data gempa global, dan NYC Open Data untuk kehadiran sekolah.`
+  },
+  {
+    id: "database",
+    q: "Bisa SQL dan SPSS?",
+    tags: ["sql", "mysql", "database", "basis data", "spss", "excel", "query", "join"],
+    a: `MySQL dipakai untuk merancang skema, join, dan fungsi agregasi, termasuk untuk tugas basis data e-commerce. SPSS dipakai untuk ANOVA, uji lanjut, dan control chart, dengan lisensi lokal di laptop. Excel tetap dipakai untuk pekerjaan cepat, tapi bukan tempat menyimpan data yang serius.`
+  },
+  {
+    id: "ml",
+    q: "Pengalaman machine learning-nya bagaimana?",
+    tags: ["machine learning", "ml", "model", "random forest", "sklearn", "klasifikasi", "regresi model", "prediksi", "deep learning"],
+    a: `Sejauh ini berupa model tabular dan teks: Random Forest untuk deret waktu, klasifikasi teks di Name That LLM, dan indeks kinematika di NFL Big Data Bowl. Untuk deep learning, pengalamannya masih di computer vision dengan model siap pakai seperti MediaPipe, belum melatih arsitektur sendiri.`
+  },
+  {
+    id: "beda-statkit",
+    q: "Bedanya StatKit dan Nusantara DataHub?",
+    tags: ["beda statkit", "statkit vs", "beda nusantara", "perbedaan proyek"],
+    a: `StatKit satu file HTML sekitar 58 KB, tanpa dependensi, jalan sepenuhnya offline, isinya kalkulator statistik. Nusantara DataHub aplikasi Next.js 15 dengan node_modules, butuh internet karena menarik data BMKG, Satu Data, dan Open-Meteo. Dua proyek terpisah, tidak berbagi kode.`
+  },
+  {
+    id: "pelajaran",
+    q: "Apa yang bisa dipelajari dari dia?",
+    tags: ["belajar", "saran", "tips", "pemula", "mulai dari mana", "mahasiswa baru", "nasihat"],
+    a: `Kalau dari cara kerjanya: ambil satu pertanyaan kecil, jadikan satu alat yang bisa dibuka orang lain, lalu tulis batasannya. Proyek pertama yang direkomendasikan justru yang paling sederhana, misalnya dashboard dari satu API publik, karena yang dilatih di situ adalah bagian yang tidak diajarkan di kelas: data kotor, portal yang mati, dan hasil kosong yang menipu.`
+  },
+  {
+    id: "bot",
+    q: "Kamu AI?",
+    tags: ["kamu siapa", "ini ai", "kamu ai", "kamu bot", "robot", "chatbot", "kecerdasan buatan", "asisten", "gpt"],
+    a: `Bukan model bahasa. Saya pencocok pertanyaan yang jalan di dalam halaman ini: pertanyaan Anda dicocokkan dengan 43 catatan profil, lalu jawaban yang paling dekat ditampilkan. Karena itu saya bisa jalan tanpa internet dan tanpa mengirim data ke mana pun, tapi saya juga tidak bisa menjawab hal yang tidak ada di catatan.`
+  },
+  {
+    id: "terima-kasih",
+    q: "Terima kasih",
+    tags: ["terima kasih", "makasih", "thanks", "thank you", "oke", "sip", "mantap"],
+    a: `Sama-sama. Kalau ada yang belum terjawab, biasanya jawabannya ada di README repo atau bisa ditanyakan langsung ke Zhabyan.`
+  },
+  {
+    id: "belum-ada",
+    q: "Umur berapa?",
+    tags: ["umur", "usia", "lahir", "tanggal lahir", "genap", "makanan favorit", "makanan kesukaan", "film favorit", "musik favorit"],
+    a: `Tidak ada di catatan profil ini. Yang tercatat hanya hal-hal yang berhubungan dengan pekerjaan: proyek, keahlian, kuliah, dan karya.`
+  },
+  {
+    id: "hobi",
+    q: "Hobinya apa?",
+    tags: ["hobi", "liburan", "suka ngapain", "waktu luang", "kesukaan"],
+    a: `Tidak ada di catatan profil ini. Yang kelihatan dari jejak kerjanya: kalau ada data resmi yang belum punya alat baca, dia biasanya langsung membuatnya sendiri, dan itu sering menghabiskan waktu luang.`
+  },
+  {
+    id: "gaji",
+    q: "Ekspektasi gajinya berapa?",
+    tags: ["gaji", "salary", "bayaran", "fee", "honor", "upah", "negosiasi"],
+    a: `Tidak ada di halaman ini, dan memang bukan tempatnya. Untuk pembahasan itu, hubungi Zhabyan langsung.`
+  }
+];
+
+/* ------------------------------------------------------------------ */
+
+const STOP = new Set(("yang dan di ke dari untuk saya aku kamu apa itu ini ada bisa kah nya dengan atau juga sih dong ya tentang soal gimana bagaimana berapa siapa dimana mana kapan mengapa kenapa adalah pada dalam banyak lebih sudah belum masih akan bikin buat punya pernah tolong coba jelaskan ceritakan kasih tau tahu info kak min nih tuh deh kok apakah apakahkah punyakah gitu begitu caranya gimanaa dia orang pak").split(" "));
+
+const SUGGEST = [
+  "Proyeknya apa saja?",
+  "Ceritakan soal Nusantara DataHub",
+  "Python-nya sampai mana?",
+  "Prestasi Kaggle-nya apa?",
+  "Pernah kerja lapangan?",
+  "Bisa diajak magang?",
+  "Apa kelemahannya?",
+  "Bagaimana cara menghubungi?"
+];
+
+function norm(s) {
+  return String(s).toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function stem(t) {
+  if (t.length >= 6) {
+    return t.replace(/(nya|kah|lah|pun|ku|mu)$/, "");
+  }
+  return t;
+}
+
+function tokenize(s) {
+  return norm(s).split(" ").map(stem).filter(function (t) {
+    return t.length >= 3 && !STOP.has(t);
+  });
+}
+
+function scoreEntry(entry, rawQuery) {
+  const qn = " " + norm(rawQuery) + " ";
+  const qStem = " " + norm(rawQuery).split(" ").map(stem).join(" ") + " ";
+  const tokens = tokenize(rawQuery);
+  let score = 0;
+
+  entry.tags.forEach(function (tag) {
+    const t = norm(tag);
+    if (!t) return;
+    const tStem = t.split(" ").map(stem).join(" ");
+    const words = t.split(" ").length;
+    if (qn.indexOf(" " + t + " ") !== -1 || qStem.indexOf(" " + tStem + " ") !== -1) {
+      score += 2 + words;
+    } else if (words > 1 && (qn.indexOf(t) !== -1 || qStem.indexOf(tStem) !== -1)) {
+      score += 1.5 + words;
+    }
+  });
+
+  const tagTokens = [];
+  entry.tags.forEach(function (tag) {
+    norm(tag).split(" ").map(stem).forEach(function (w) {
+      if (w.length >= 4) tagTokens.push(w);
+    });
+  });
+
+  tokens.forEach(function (tok) {
+    for (let i = 0; i < tagTokens.length; i++) {
+      const t = tagTokens[i];
+      if (t === tok) { score += 1.6; break; }
+      if (tok.length >= 5 && t.length >= 5) {
+        if (t.indexOf(tok) === 0 || tok.indexOf(t) === 0) { score += 1.0; break; }
+        if (tok.indexOf(t) !== -1 || t.indexOf(tok) !== -1) { score += 0.8; break; }
+      }
+    }
+  });
+
+  if (qn.indexOf(" " + entry.id.replace(/-/g, " ") + " ") !== -1) score += 3;
+  return score;
+}
+
+function rank(query) {
+  return KB.map(function (entry) {
+    return { entry: entry, score: scoreEntry(entry, query) };
+  }).sort(function (a, b) { return b.score - a.score; });
+}
+
+function chipsFor(entry, seed) {
+  const out = [];
+  for (let i = 0; i < 3; i++) {
+    const idx = (seed + i * 3 + 1) % SUGGEST.length;
+    const s = SUGGEST[idx];
+    if (s !== entry.q && out.indexOf(s) === -1) out.push(s);
+  }
+  return out;
+}
+
+function answer(query) {
+  const cleaned = String(query || "").trim();
+  if (!cleaned) {
+    return {
+      id: "kosong",
+      ok: false,
+      a: "Tulis pertanyaannya dulu, misalnya soal proyek, keahlian, atau kompetisi.",
+      chips: SUGGEST.slice(0, 3)
+    };
+  }
+
+  const ranked = rank(cleaned);
+  const best = ranked[0];
+  const second = ranked[1];
+  const THRESHOLD = 2.0;
+
+  if (!best || best.score < THRESHOLD) {
+    return {
+      id: "fallback",
+      ok: false,
+      a: "Bagian itu belum ada di catatan profil saya. Yang bisa saya jawab: proyek dan isinya, keahlian teknis, kuliah dan riset, kompetisi, karya yang tercatat, atau cara menghubungi.",
+      chips: SUGGEST.slice(0, 4)
+    };
+  }
+
+  let text = best.entry.a;
+  let extra = null;
+
+  if (second && second.score >= THRESHOLD && second.score >= best.score * 0.85 && second.entry.id !== best.entry.id) {
+    extra = second.entry;
+    text += '<div class="also"><span>Juga soal itu:</span>' + second.entry.a + "</div>";
+  }
+
+  const seed = best.entry.id.length + (extra ? extra.id.length : 0);
+  return {
+    id: best.entry.id,
+    ok: true,
+    score: Math.round(best.score * 10) / 10,
+    a: text,
+    chips: chipsFor(best.entry, seed)
+  };
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { KB: KB, answer: answer, norm: norm, tokenize: tokenize, rank: rank, SUGGEST: SUGGEST };
+}
+
+</script>
+
+<script>
+document.documentElement.classList.add("js");
+
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var sentuh = window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches;
+
+  /* 1. efek decode pada nama hero */
+  var dekodeEl = document.querySelector("h1 .dekode-target");
+  if (dekodeEl && !reduce) {
+    var asli = dekodeEl.textContent;
+    var abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    var mulai = 0;
+    var total = asli.length * 7;
+    dekodeEl.classList.add("is-decoding");
+    function langkah(t) {
+      if (!mulai) mulai = t;
+      var selesai = Math.floor((t - mulai) / 28);
+      var hasil = "";
+      for (var i = 0; i < asli.length; i++) {
+        if (i < selesai) hasil += asli[i];
+        else if (asli[i] === " ") hasil += " ";
+        else if (asli[i] === "<") hasil += asli[i];
+        else hasil += abc.charAt(Math.floor(Math.random() * abc.length));
+      }
+      dekodeEl.innerHTML = hasil;
+      if (selesai < asli.length) window.requestAnimationFrame(langkah);
+      else { dekodeEl.innerHTML = asli; dekodeEl.classList.remove("is-decoding"); }
+    }
+    window.requestAnimationFrame(langkah);
+  }
+
+  /* 2. miring 3D pada kartu proyek */
+  if (!sentuh && !reduce) {
+    document.querySelectorAll(".proj").forEach(function (kartu) {
+      kartu.classList.add("tilt");
+      kartu.addEventListener("mousemove", function (e) {
+        var r = kartu.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        kartu.style.transform = "perspective(900px) rotateY(" + (px * 6) + "deg) rotateX(" + (-py * 5) + "deg) translateY(-2px)";
+      });
+      kartu.addEventListener("mouseleave", function () {
+        kartu.style.transform = "";
+      });
+    });
+  }
+
+  /* 3. magnet halus pada tombol */
+  if (!sentuh && !reduce) {
+    document.querySelectorAll(".btn, .tanya, .tema, .chip, .clink").forEach(function (el) {
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        el.style.transform = "translate(" + (dx * 0.18) + "px," + (dy * 0.22) + "px)";
+      });
+      el.addEventListener("mouseleave", function () { el.style.transform = ""; });
+    });
+  }
+
+  /* 4. kursor penunjuk halus */
+  if (!sentuh && !reduce) {
+    var k = document.createElement("div");
+    k.className = "kursor";
+    document.body.appendChild(k);
+    var lagX = 0, lagY = 0, tx = 0, ty = 0;
+    document.addEventListener("mousemove", function (e) {
+      k.style.opacity = "1";
+      tx = e.clientX; ty = e.clientY;
+    });
+    document.addEventListener("mouseover", function (e) {
+      if (e.target.closest("a,button,[data-q],.proj,.clink")) k.classList.add("besar");
+      else k.classList.remove("besar");
+    });
+    function gerak() {
+      lagX += (tx - lagX) * 0.22;
+      lagY += (ty - lagY) * 0.22;
+      k.style.transform = "translate(" + (lagX - 4) + "px," + (lagY - 4) + "px)";
+      window.requestAnimationFrame(gerak);
+    }
+    window.requestAnimationFrame(gerak);
+  }
+
+  /* 5. paralaks halus pada kartu profil */
+  if (!sentuh && !reduce) {
+    var kartu = document.querySelector(".card-id");
+    if (kartu) {
+      kartu.classList.add("floating");
+      window.addEventListener("scroll", function () {
+        var y = window.scrollY;
+        if (y < 900) kartu.style.translate = "0 " + (y * -0.04) + "px";
+      }, { passive: true });
+    }
+  }
+
+  /* 6. pesan sapaan singkat saat halaman dibuka */
+  var salam = document.createElement("div");
+  salam.className = "pesan-detik";
+  salam.textContent = "dibuka " + new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+  var foot = document.querySelector(".foot-in p:last-child");
+  if (foot) { foot.prepend(salam, " "); setTimeout(function(){ salam.classList.add("muncul"); }, 600); }
+
+  /* 7. pintas keyboard: ? buka chat, T ganti tema */
+  document.addEventListener("keydown", function (e) {
+    if (e.target.matches("input,textarea")) return;
+    if (e.key === "?") { e.preventDefault(); document.querySelector("[data-open-chat]").click(); }
+    if (e.key.toLowerCase() === "t" && !e.metaKey && !e.ctrlKey) {
+      var b = document.getElementById("tema");
+      if (b) b.click();
+    }
+  });
+
+})();
+</script>
+
+<script>
+(function () {
+  var chat = document.getElementById("chat");
+  var fab = document.getElementById("fab");
+  var log = document.getElementById("log");
+  var chips = document.getElementById("chips");
+  var form = document.getElementById("ask");
+  var input = document.getElementById("q");
+  var closeBtn = document.getElementById("chat-close");
+  var bar = document.getElementById("progress");
+  var temaBtn = document.getElementById("tema");
+  var metaTema = document.querySelector('meta[name="theme-color"]');
+  var started = false;
+  var busy = false;
+
+  function pasangTema(t, animasi) {
+    var cerah = t === "light";
+    if (animasi) {
+      document.documentElement.classList.add("pindah-tema");
+      window.setTimeout(function () { document.documentElement.classList.remove("pindah-tema"); }, 420);
+    }
+    document.documentElement.setAttribute("data-theme", cerah ? "light" : "dark");
+    try { localStorage.setItem("tema", cerah ? "light" : "dark"); } catch (e) {}
+    if (metaTema) metaTema.setAttribute("content", cerah ? "#f6f3ec" : "#0e1110");
+    temaBtn.setAttribute("aria-pressed", cerah ? "true" : "false");
+    temaBtn.setAttribute("aria-label", cerah ? "Ganti ke tema gelap" : "Ganti ke tema cerah");
+  }
+
+  pasangTema(document.documentElement.getAttribute("data-theme") || "dark", false);
+
+  temaBtn.addEventListener("click", function () {
+    var sekarang = document.documentElement.getAttribute("data-theme");
+    pasangTema(sekarang === "light" ? "dark" : "light", true);
+  });
+
+  function el(tag, cls, html) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (html) node.innerHTML = html;
+    return node;
+  }
+
+  function scrollDown() { log.scrollTop = log.scrollHeight; }
+
+  function addMsg(who, html) {
+    var m = el("div", "msg " + who, html);
+    log.appendChild(m);
+    scrollDown();
+    return m;
+  }
+
+  function renderChips(list) {
+    chips.innerHTML = "";
+    (list || []).forEach(function (text) {
+      var b = el("button", "chip", text);
+      b.type = "button";
+      b.addEventListener("click", function () { send(text); });
+      chips.appendChild(b);
+    });
+  }
+
+  function typing() {
+    var m = el("div", "msg bot");
+    m.innerHTML = '<div class="typing"><i></i><i></i><i></i></div>';
+    log.appendChild(m);
+    scrollDown();
+    return m;
+  }
+
+  function send(text) {
+    var q = String(text || "").trim();
+    if (!q || busy) return;
+    busy = true;
+    addMsg("user", q.replace(/[<>&]/g, function (c) {
+      return { "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c];
+    }));
+    input.value = "";
+    input.style.height = "auto";
+    chips.innerHTML = "";
+    var t = typing();
+
+    var res;
+    try {
+      res = answer(q);
+    } catch (err) {
+      res = { a: "Ada yang gagal di mesin pencocoknya. Coba pertanyaan lain.", chips: SUGGEST.slice(0, 3) };
+    }
+
+    setTimeout(function () {
+      if (t && t.parentNode) t.parentNode.removeChild(t);
+      addMsg("bot", res.a);
+      renderChips(res.chips);
+      busy = false;
+    }, 380 + Math.min(q.length * 9, 420));
+  }
+
+  function openChat(question) {
+    chat.hidden = false;
+    fab.hidden = true;
+    document.body.classList.add("chat-open");
+    if (!started) {
+      started = true;
+      addMsg("bot", "Halo. Saya bisa menjawab soal proyek, keahlian, kuliah, kompetisi, karya yang tercatat, atau cara menghubungi. Tanya bebas, atau klik salah satu tombol di bawah.");
+      renderChips(SUGGEST.slice(0, 4));
+    }
+    if (question) {
+      send(question);
+    } else {
+      setTimeout(function () { input.focus(); }, 60);
+    }
+  }
+
+  function closeChat() {
+    chat.hidden = true;
+    fab.hidden = false;
+    document.body.classList.remove("chat-open");
+    tuckFab();
+    fab.focus();
+  }
+
+  function tuckFab() {
+    if (window.innerWidth > 760) { fab.classList.remove("tuck"); return; }
+    fab.classList.toggle("tuck", window.scrollY < 260 && chat.hidden);
+  }
+
+  window.addEventListener("scroll", tuckFab, { passive: true });
+  window.addEventListener("resize", tuckFab);
+  tuckFab();
+
+  document.addEventListener("click", function (e) {
+    var bertanya = e.target.closest("[data-q]");
+    if (bertanya) { openChat(bertanya.getAttribute("data-q")); return; }
+    if (e.target.closest("[data-open-chat]")) openChat();
+  });
+
+  closeBtn.addEventListener("click", closeChat);
+
+  window.openChat = openChat;
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !chat.hidden) closeChat();
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    send(input.value);
+  });
+
+  input.addEventListener("input", function () {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 96) + "px";
+  });
+
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      send(input.value);
+    }
+  });
+
+  var ticking = false;
+  function drawBar() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    if (bar) bar.style.transform = "scaleX(" + p + ")";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { window.requestAnimationFrame(drawBar); ticking = true; }
+  }, { passive: true });
+  drawBar();
+
+  // bar atas menyusut setelah digulir
+  var topBar = document.querySelector(".top");
+  function susutBar() {
+    if (topBar) topBar.classList.toggle("kecil", window.scrollY > 28);
+  }
+  window.addEventListener("scroll", susutBar, { passive: true });
+  susutBar();
+
+  // angka ringkasan menghitung saat masuk layar
+  var angkaEls = document.querySelectorAll("[data-angka]");
+  function hitung(el) {
+    var target = parseFloat(el.getAttribute("data-angka")) || 0;
+    var sufiks = el.getAttribute("data-sufiks") || "";
+    // angka kecil tidak dihitung, lompatannya terlalu berisik
+    if (reduceGerak() || target < 50) { el.textContent = target + sufiks; return; }
+    var mulai = 0;
+    function langkah(t) {
+      if (!mulai) mulai = t;
+      var p = Math.min((t - mulai) / 1050, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * e) + sufiks;
+      if (p < 1) window.requestAnimationFrame(langkah);
+    }
+    window.requestAnimationFrame(langkah);
+  }
+  function reduceGerak() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  if ("IntersectionObserver" in window && angkaEls.length && !reduceGerak()) {
+    var ioAngka = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          hitung(en.target);
+          ioAngka.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.55 });
+    angkaEls.forEach(function (el) { ioAngka.observe(el); });
+  }
+
+  // kartu proyek muncul bergiliran
+  document.querySelectorAll(".pgrid .proj").forEach(function (kartu, i) {
+    kartu.classList.add("reveal");
+    kartu.style.setProperty("--d", ((i % 2) * 0.08).toFixed(2) + "s");
+  });
+
+  var items = document.querySelectorAll(".reveal");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    items.forEach(function (i) { io.observe(i); });
+  } else {
+    items.forEach(function (i) { i.classList.add("in"); });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  var PENGGUNA = "zhabyanrafnannq";
+  var KUNCI_CACHE = "gh-repo-cache-v1";
+  var UMUR_CACHE = 10 * 60 * 1000;
+  var grid = document.querySelector(".pgrid");
+  var barisStatus = document.getElementById("live");
+  var teksStatus = document.getElementById("live-teks");
+  var tombol = document.getElementById("live-segarkan");
+  if (!grid || !barisStatus) return;
+
+  var sudah = {};
+  var terakhir = null;
+  grid.querySelectorAll("[data-repo]").forEach(function (el) {
+    sudah[el.getAttribute("data-repo").toLowerCase()] = true;
+  });
+
+  function tulisStatus(teks, galat) {
+    teksStatus.textContent = teks;
+    barisStatus.classList.toggle("galat", !!galat);
+  }
+
+  function relatif(waktu) {
+    var detik = Math.max(0, (Date.now() - waktu) / 1000);
+    if (detik < 90) return "baru saja";
+    if (detik < 3600) return Math.round(detik / 60) + " menit lalu";
+    if (detik < 86400) return Math.round(detik / 3600) + " jam lalu";
+    return Math.round(detik / 86400) + " hari lalu";
+  }
+
+  function rapikan(data) {
+    return data.filter(function (r) {
+      return !r.private && !r.fork && !r.archived;
+    }).sort(function (a, b) {
+      return new Date(b.pushed_at) - new Date(a.pushed_at);
+    });
+  }
+
+  function buatKartu(repo, baru) {
+    var artikel = document.createElement("article");
+    artikel.className = "proj";
+    artikel.setAttribute("data-repo", repo.name.toLowerCase());
+
+    var idx = document.createElement("div");
+    idx.className = "idx";
+    var kiri = document.createElement("span");
+    var titik = document.createElement("span");
+    titik.className = "dot";
+    kiri.appendChild(titik);
+    kiri.appendChild(document.createTextNode(baru ? "repo publik · baru" : "repo publik"));
+    var kanan = document.createElement("span");
+    kanan.textContent = relatif(new Date(repo.pushed_at).getTime());
+    idx.appendChild(kiri);
+    idx.appendChild(kanan);
+
+    var judul = document.createElement("h3");
+    judul.textContent = repo.name;
+
+    var stack = document.createElement("p");
+    stack.className = "stack";
+    var bagian = [repo.language || "tanpa bahasa"];
+    if (repo.topics && repo.topics.length) bagian.push(repo.topics.slice(0, 3).join(" · "));
+    stack.textContent = bagian.join(" · ");
+
+    var desc = document.createElement("p");
+    desc.className = "desc";
+    desc.textContent = repo.description || "Belum ada deskripsi di GitHub.";
+
+    var tautan = document.createElement("div");
+    tautan.className = "plinks";
+    var tautanRepo = document.createElement("a");
+    tautanRepo.href = repo.html_url;
+    tautanRepo.target = "_blank";
+    tautanRepo.rel = "noopener";
+    tautanRepo.textContent = "Repo";
+    tautan.appendChild(tautanRepo);
+
+    if (repo.homepage) {
+      var demo = document.createElement("a");
+      demo.href = repo.homepage;
+      demo.target = "_blank";
+      demo.rel = "noopener";
+      demo.textContent = "Demo";
+      tautan.appendChild(demo);
+    }
+
+    var tanya = document.createElement("button");
+    tanya.type = "button";
+    tanya.setAttribute("data-q", "Apa itu " + repo.name + "?");
+    tanya.textContent = "Tanya bagian ini";
+    tautan.appendChild(tanya);
+
+    artikel.appendChild(idx);
+    artikel.appendChild(judul);
+    artikel.appendChild(stack);
+    artikel.appendChild(desc);
+    artikel.appendChild(tautan);
+    return artikel;
+  }
+
+  function daftarAsisten(repo) {
+    if (typeof KB === "undefined") return;
+    var id = "gh-" + repo.name.toLowerCase();
+    for (var i = 0; i < KB.length; i++) if (KB[i].id === id) return;
+    var teks = repo.description || "Repo ini belum punya deskripsi di GitHub.";
+    var tambahan = [];
+    if (repo.language) tambahan.push("Bahasa utamanya " + repo.language + ".");
+    if (repo.topics && repo.topics.length) tambahan.push("Topik: " + repo.topics.join(", ") + ".");
+    tambahan.push('Alamat repo: <a href="' + repo.html_url + '" target="_blank" rel="noopener">' + repo.html_url.replace("https://", "") + "</a>.");
+    KB.push({
+      id: id,
+      q: "Apa itu " + repo.name + "?",
+      tags: [repo.name, repo.name.replace(/-/g, " "), "repo", "github", (repo.language || "").toLowerCase()].concat(repo.topics || []),
+      a: teks + " " + tambahan.join(" ")
+    });
+  }
+
+  function pakai(data, sumber, waktu) {
+    var bersih = rapikan(data);
+    var tambah = 0;
+    bersih.forEach(function (repo) {
+      var nama = repo.name.toLowerCase();
+      if (nama === PENGGUNA) return;              // repo profil, bukan proyek
+      if (sudah[nama]) { daftarAsisten(repo); return; }
+      sudah[nama] = true;
+      grid.appendChild(buatKartu(repo, true));
+      daftarAsisten(repo);
+      tambah++;
+    });
+
+    var angka = document.getElementById("angka-repo");
+    if (angka) angka.textContent = bersih.length;
+    var barisRepo = document.getElementById("baris-repo");
+    if (barisRepo) barisRepo.textContent = bersih.length + " publik, 4 privat";
+
+    terakhir = bersih;
+    try { window.dispatchEvent(new CustomEvent("zr:repo", { detail: bersih })); } catch (e) {}
+
+    var keterangan = bersih.length + " repo publik";
+    if (tambah) keterangan += " · " + tambah + " baru";
+    tulisStatus(sumber + " · " + keterangan + " · " + relatif(waktu || Date.now()), false);
+  }
+
+  function bacaCache() {
+    try {
+      var isi = JSON.parse(localStorage.getItem(KUNCI_CACHE));
+      if (isi && isi.data && isi.t) return isi;
+    } catch (e) {}
+    return null;
+  }
+  function tulisCache(data) {
+    try { localStorage.setItem(KUNCI_CACHE, JSON.stringify({ t: Date.now(), data: data })); } catch (e) {}
+  }
+
+  var sedang = false;
+  function muat(paksa) {
+    if (sedang) return;
+    var cache = bacaCache();
+    if (!paksa && cache && Date.now() - cache.t < UMUR_CACHE) {
+      pakai(cache.data, "tersimpan", cache.t);
+      return;
+    }
+    sedang = true;
+    tulisStatus("memuat repo dari GitHub", false);
+    var url = "https://api.github.com/users/" + PENGGUNA + "/repos?per_page=100&sort=pushed&type=owner";
+    fetch(url, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data)) throw new Error("bentuk data tidak dikenal");
+        tulisCache(data);
+        pakai(data, "langsung dari GitHub", Date.now());
+        sedang = false;
+      })
+      .catch(function () {
+        sedang = false;
+        if (cache) pakai(cache.data, "tersimpan · GitHub tidak terjangkau", cache.t);
+        else tulisStatus("memakai data bawaan · GitHub tidak terjangkau", true);
+      });
+  }
+
+  if (tombol) tombol.addEventListener("click", function () { muat(true); });
+  muat(false);
+  window.zr = { muat: muat, pakai: pakai, ambilTerakhir: function () { return terakhir; } };
+})();
+</script>
+
+<div class="palette" id="palette" hidden aria-hidden="true">
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+    <input id="palette-q" type="text" autocomplete="off" spellcheck="false"
+           placeholder="Cari proyek, keahlian, atau ketik perintah…" aria-controls="palette-list">
+    <ul id="palette-list" role="listbox" aria-label="Hasil"></ul>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> pilih</span>
+      <span><kbd>↵</kbd> buka</span>
+      <span><kbd>esc</kbd> tutup</span>
+      <span><kbd>ctrl</kbd><kbd>k</kbd> buka lagi</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== lapisan lanjutan: palette, filter, grafik bahasa, seksi aktif ===== */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var grid = document.querySelector(".pgrid");
+  var palet = document.getElementById("palette");
+  var paletQ = document.getElementById("palette-q");
+  var paletList = document.getElementById("palette-list");
+  var filterBar = document.querySelector(".filter");
+  var langBox = document.getElementById("lang");
+  var langIsi = document.getElementById("lang-isi");
+  var langJml = document.getElementById("lang-jml");
+
+  /* ---------- 1. filter proyek ---------- */
+  function kategori(kartu) {
+    var idx = kartu.querySelector(".idx");
+    if (!idx) return kartu.hasAttribute("data-baru") ? "github" : "";
+    var kiri = idx.querySelector("span");
+    var teks = (kiri ? kiri.textContent : idx.textContent).toLowerCase();
+    var m = teks.match(/·\s*([a-z]+)/);
+    if (m) return m[1];
+    return kartu.hasAttribute("data-baru") ? "github" : "";
+  }
+
+  function terapkan(nilai) {
+    if (!grid) return;
+    var tampil = 0;
+    grid.querySelectorAll(".proj").forEach(function (kartu) {
+      var k = kategori(kartu);
+      var cocok = nilai === "semua" || k === nilai || (nilai === "baru" && kartu.hasAttribute("data-baru"));
+      kartu.classList.toggle("sembunyi", !cocok);
+      if (cocok) tampil++;
+    });
+    if (filterBar) {
+      filterBar.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-saring") === nilai));
+      });
+    }
+    return tampil;
+  }
+
+  if (filterBar) {
+    filterBar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-saring]");
+      if (b) terapkan(b.getAttribute("data-saring"));
+    });
+  }
+
+  /* ---------- 2. grafik bahasa dari repo asli ---------- */
+  var WARNA = ["var(--mint)", "var(--amber)", "var(--clay)"];
+  function gambarBahasa(daftar) {
+    if (!langBox || !langIsi) return;
+    var hitung = {};
+    daftar.forEach(function (r) {
+      var b = r.language || "tanpa bahasa";
+      hitung[b] = (hitung[b] || 0) + 1;
+    });
+    var urut = Object.keys(hitung).sort(function (a, b) { return hitung[b] - hitung[a]; }).slice(0, 6);
+    if (!urut.length) { langBox.hidden = true; return; }
+    var maks = hitung[urut[0]];
+    langIsi.innerHTML = "";
+    urut.forEach(function (nama) {
+      var baris = document.createElement("div");
+      baris.className = "lang-baris";
+      var n = document.createElement("span");
+      n.className = "lang-nama";
+      n.textContent = nama;
+      var track = document.createElement("span");
+      track.className = "lang-track";
+      var fill = document.createElement("span");
+      fill.className = "lang-fill";
+      fill.style.background = WARNA[urut.indexOf(nama) % WARNA.length];
+      track.appendChild(fill);
+      var num = document.createElement("span");
+      num.className = "lang-num";
+      num.textContent = hitung[nama] + " repo";
+      baris.appendChild(n); baris.appendChild(track); baris.appendChild(num);
+      langIsi.appendChild(baris);
+      requestAnimationFrame(function () {
+        fill.style.width = Math.max(6, Math.round(hitung[nama] / maks * 100)) + "%";
+      });
+    });
+    if (langJml) langJml.textContent = "· " + daftar.length + " repo";
+    langBox.hidden = false;
+  }
+
+  window.addEventListener("zr:repo", function (e) {
+    var daftar = (e.detail || []).filter(function (r) { return !r.private; });
+    if (!daftar.length) return;
+    gambarBahasa(daftar);
+    tandaiBaru();
+  });
+
+  /* data repo mungkin sudah tiba sebelum listener ini terpasang */
+  function ambilTersedia() {
+    var data = window.zr && window.zr.ambilTerakhir ? window.zr.ambilTerakhir() : null;
+    if (Array.isArray(data) && data.length) {
+      gambarBahasa(data.filter(function (r) { return !r.private; }));
+      tandaiBaru();
+      return true;
+    }
+    return false;
+  }
+
+  function tandaiBaru() {
+    if (!grid) return;
+    grid.querySelectorAll(".proj").forEach(function (k) {
+      var idx = k.querySelector(".idx");
+      if (idx && /repo publik/.test(idx.textContent)) k.setAttribute("data-baru", "");
+    });
+  }
+
+  /* cadangan: susun grafik dari teks stack kartu kurasi bila GitHub tidak terjangkau */
+  var DIKENAL = ["Python","R","TypeScript","JavaScript","Next.js","SQL","HTML","CSS","C++","PHP","Streamlit","Leaflet","MediaPipe","Blade"];
+  function dariKartu() {
+    if (!grid) return;
+    var hitung = {};
+    grid.querySelectorAll(".proj").forEach(function (kartu) {
+      var stack = kartu.querySelector(".stack");
+      if (!stack) return;
+      var teks = stack.textContent;
+      DIKENAL.forEach(function (n) {
+        if (teks.toLowerCase().indexOf(n.toLowerCase()) > -1) hitung[n] = (hitung[n] || 0) + 1;
+      });
+    });
+    var daftar = Object.keys(hitung).map(function (n) { return { language: n, private: false }; });
+    if (daftar.length) gambarBahasa(daftar);
+  }
+
+  /* ---------- 3. command palette ---------- */
+  var PERINTAH = [
+    { k: "aksi", t: "Ganti tema gelap / cerah", j: function () { var b = document.getElementById("tema"); if (b) b.click(); } },
+    { k: "aksi", t: "Buka asisten tanya jawab", j: function () { if (window.openChat) window.openChat(); } },
+    { k: "aksi", t: "Segarkan data repo GitHub", j: function () { var b = document.getElementById("live-segarkan"); if (b) b.click(); } },
+    { k: "aksi", t: "Cetak / simpan sebagai PDF", j: function () { window.print(); } }
+  ];
+
+  function kumpulkan() {
+    var hasil = PERINTAH.slice();
+    // seksi
+    document.querySelectorAll("main section[id]").forEach(function (sec) {
+      var h = sec.querySelector("h1,h2");
+      hasil.push({ k: "bagian", t: (h ? h.textContent.trim() : sec.id), j: function () {
+        sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      } });
+    });
+    // proyek
+    if (grid) {
+      grid.querySelectorAll(".proj").forEach(function (kartu) {
+        var h = kartu.querySelector("h3");
+        if (!h) return;
+        hasil.push({ k: "proyek", t: h.textContent.trim(), j: function () {
+          kartu.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+          kartu.classList.add("kartu-aktif");
+          setTimeout(function () { kartu.classList.remove("kartu-aktif"); }, 1400);
+        } });
+      });
+    }
+    // keahlian
+    document.querySelectorAll(".skill h3").forEach(function (h) {
+      hasil.push({ k: "keahlian", t: h.textContent.trim(), j: function () {
+        h.closest(".skill").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      } });
+    });
+    // pertanyaan ke asisten
+    if (typeof SUGGEST !== "undefined") {
+      SUGGEST.forEach(function (q) {
+        hasil.push({ k: "tanya", t: q, j: function () { if (window.openChat) window.openChat(q); } });
+      });
+    }
+    return hasil;
+  }
+
+  var SEMUA = null, saring = [], posisi = 0;
+
+  function skor(teks, kueri) {
+    var t = teks.toLowerCase(), q = kueri.toLowerCase().trim();
+    if (!q) return 1;
+    if (t.indexOf(q) === 0) return 100;
+    if (t.indexOf(q) > -1) return 60;
+    var i = 0;
+    for (var c = 0; c < q.length; c++) {
+      i = t.indexOf(q[c], i);
+      if (i === -1) return 0;
+      i++;
+    }
+    return 25;
+  }
+
+  function render(q) {
+    if (!paletList) return;
+    if (!SEMUA) SEMUA = kumpulkan();
+    var kueri = (q || "").trim();
+    saring = SEMUA.map(function (it) { return { it: it, s: skor(it.t + " " + it.k, kueri) }; })
+      .filter(function (x) { return x.s > 0; })
+      .sort(function (a, b) { return b.s - a.s; })
+      .slice(0, 9)
+      .map(function (x) { return x.it; });
+
+    paletList.innerHTML = "";
+    if (!saring.length) {
+      var kosong = document.createElement("li");
+      kosong.className = "kosong";
+      kosong.textContent = "Tidak ada yang cocok. Coba kata lain.";
+      paletList.appendChild(kosong);
+      return;
+    }
+    saring.forEach(function (it, i) {
+      var li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.setAttribute("aria-selected", String(i === 0));
+      if (i === 0) li.className = "aktif";
+      var k = document.createElement("span");
+      k.className = "p-k";
+      k.textContent = it.k;
+      var t = document.createElement("span");
+      t.className = "p-t";
+      t.textContent = it.t;
+      li.appendChild(k); li.appendChild(t);
+      li.addEventListener("mouseenter", function () { posisi = i; sorot(); });
+      li.addEventListener("click", function () { jalankan(i); });
+      paletList.appendChild(li);
+    });
+    posisi = 0;
+  }
+
+  function sorot() {
+    if (!paletList) return;
+    Array.prototype.forEach.call(paletList.children, function (li, i) {
+      li.classList.toggle("aktif", i === posisi);
+      li.setAttribute("aria-selected", String(i === posisi));
+    });
+  }
+
+  function jalankan(i) {
+    var it = saring[i];
+    if (!it) return;
+    tutup();
+    setTimeout(function () { it.j(); }, 60);
+  }
+
+  function buka() {
+    if (!palet) return;
+    palet.hidden = false;
+    palet.setAttribute("aria-hidden", "false");
+    SEMUA = null;
+    render("");
+    requestAnimationFrame(function () { palet.classList.add("buka"); });
+    if (paletQ) { paletQ.value = ""; paletQ.focus(); }
+  }
+
+  function tutup() {
+    if (!palet) return;
+    palet.classList.remove("buka");
+    palet.setAttribute("aria-hidden", "true");
+    setTimeout(function () { palet.hidden = true; }, 180);
+  }
+
+  if (paletQ) {
+    paletQ.addEventListener("input", function () { render(paletQ.value); });
+    paletQ.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); posisi = Math.min(posisi + 1, saring.length - 1); sorot(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); posisi = Math.max(posisi - 1, 0); sorot(); }
+      else if (e.key === "Enter") { e.preventDefault(); jalankan(posisi); }
+      else if (e.key === "Escape") { e.preventDefault(); tutup(); }
+    });
+  }
+  if (palet) {
+    palet.addEventListener("click", function (e) { if (e.target === palet) tutup(); });
+  }
+
+  /* ---------- 4. tombol palette di header ---------- */
+  var tombolCari = document.getElementById("cari");
+  if (tombolCari) tombolCari.addEventListener("click", buka);
+
+  /* bila GitHub tidak kunjung menjawab, pakai data kartu kurasi */
+  if (!ambilTersedia()) {
+    setTimeout(function () {
+      if (langBox && langBox.hidden && !ambilTersedia()) dariKartu();
+    }, 3500);
+  }
+
+  /* ---------- 5. pintas keyboard ---------- */
+  document.addEventListener("keydown", function (e) {
+    var diInput = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "").toUpperCase());
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); buka(); return; }
+    if (e.key === "/" && !diInput) { e.preventDefault(); buka(); return; }
+    if (e.key === "Escape" && palet && !palet.hidden) { tutup(); return; }
+    if (diInput) return;
+    if (e.key === "?") { e.preventDefault(); if (window.openChat) window.openChat(); }
+    if (e.key.toLowerCase() === "t" && !e.metaKey && !e.ctrlKey) {
+      var b = document.getElementById("tema"); if (b) b.click();
+    }
+  });
+
+  /* ---------- 6. seksi aktif di navigasi ---------- */
+  var tautanNav = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+  var seksi = tautanNav.map(function (a) {
+    return document.querySelector(a.getAttribute("href"));
+  }).filter(Boolean);
+
+  if ("IntersectionObserver" in window && seksi.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        tautanNav.forEach(function (a) {
+          a.classList.toggle("aktif", a.getAttribute("href") === "#" + en.target.id);
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    seksi.forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

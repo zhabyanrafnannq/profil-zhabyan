@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhabyan Rafnan — Statistika dan Sains Data</title>
+<meta name="description" content="Profil Zhabyan Rafnan Nur Qohharsya, mahasiswa Statistika dan Sains Data Universitas Negeri Semarang. Dashboard data publik Indonesia, analisis spasial, Kaggle.">
+<meta name="theme-color" content="#0d5b48">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Zhabyan Rafnan — Statistika dan Sains Data">
+<meta property="og:description" content="Dashboard data publik Indonesia, analisis spasial 514 kabupaten/kota, dan dua kompetisi Kaggle. Ada asisten tanya jawab yang jalan tanpa internet.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d5b48'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23fffdf9' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f7f5f0;
+  --paper-2:#efece3;
+  --card:#fffdf9;
+  --ink:#171a1f;
+  --ink-2:#525a66;
+  --ink-3:#6b7280;
+  --line:#e2ddd2;
+  --accent:#0d5b48;
+  --accent-2:#a9551c;
+  --tint:#e9f0ec;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* header */
+.site{position:sticky;top:0;z-index:40;background:rgba(247,245,240,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.site-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--serif);font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.brand small{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:block;margin-top:-2px}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{font-size:14.5px;color:var(--ink-2);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.nav .btn{padding:8px 15px;font-size:14px}
+
+/* hero */
+.hero{padding:84px 0 56px}
+.eyebrow{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-.02em;margin:14px 0 24px}
+h1 span{display:block;color:var(--ink-3)}
+.lead{font-size:19px;line-height:1.6;max-width:64ch;color:var(--ink-2);margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:1px solid var(--accent);padding:11px 19px;border-radius:999px;font:inherit;font-size:15px;text-decoration:none;cursor:pointer;transition:.15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#d6d0c4}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hint{font-size:13.5px;color:var(--ink-3);margin:16px 0 0}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:52px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats>div{padding:20px 18px 22px;border-right:1px solid var(--line)}
+.stats>div:last-child{border-right:0}
+.stats dt{font-family:var(--serif);font-size:31px;letter-spacing:-.02em;line-height:1.1}
+.stats dd{margin:4px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+
+/* sections */
+.sec{padding:72px 0;border-top:1px solid var(--line)}
+.sec h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.015em;margin:0 0 24px;line-height:1.2}
+.sec h2 .num{display:block;font-family:var(--sans);font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.body{max-width:72ch;color:var(--ink-2);margin:0 0 18px}
+blockquote{margin:34px 0 6px;padding:22px 26px;border-left:3px solid var(--accent);background:var(--tint);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:20px;line-height:1.45;max-width:66ch}
+blockquote footer{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);margin-top:10px}
+
+/* skills */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0 52px}
+.skill{padding:18px 0;border-top:1px solid var(--line)}
+.skill h3{font-size:15px;margin:0 0 6px;letter-spacing:.005em}
+.skill p{margin:0;font-size:15px;color:var(--ink-2)}
+.skill code{font-family:var(--mono);font-size:12.5px;background:var(--paper-2);padding:1px 5px;border-radius:5px;color:#3a4149}
+.note-line{font-size:14px;color:var(--ink-3);margin:26px 0 0;max-width:66ch}
+
+/* projects */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.proj-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.proj h3{font-size:17.5px;margin:0;letter-spacing:-.01em}
+.badge{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--tint);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.badge.muted{color:var(--ink-3);background:var(--paper-2)}
+.stack{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:7px 0 12px;letter-spacing:0}
+.proj .desc{font-size:14.5px;color:var(--ink-2);margin:0 0 16px;flex:1}
+.plinks{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px}
+.plinks a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(13,91,72,.35);padding-bottom:1px}
+.plinks a:hover{border-bottom-color:var(--accent)}
+.plinks button{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--ink-3);cursor:pointer;border-bottom:1px dotted #cfc9bd}
+.plinks button:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* notes */
+.notes{list-style:none;margin:0;padding:0}
+.notes li{display:grid;grid-template-columns:104px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.notes .when{font-size:12.5px;color:var(--ink-3);letter-spacing:.04em;padding-top:4px}
+.notes b{display:block;font-size:15.5px;margin-bottom:2px;font-weight:600}
+.notes span{font-size:14.5px;color:var(--ink-2)}
+
+/* contact */
+.links{display:flex;gap:14px;flex-wrap:wrap}
+.link-card{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;transition:.15s}
+.link-card b{display:block;font-size:15px;margin-bottom:2px}
+.link-card span{font-size:13.5px;color:var(--ink-3);word-break:break-word}
+.link-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+
+footer.foot{padding:36px 0 96px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+footer.foot p{margin:0 0 6px}
+
+/* chat */
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:9px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-size:15px;cursor:pointer;box-shadow:0 12px 30px rgba(13,91,72,.28)}
+.fab:hover{filter:brightness(1.08)}
+.fab.tuck{opacity:0;pointer-events:none;transform:translateY(10px)}
+.fab{transition:opacity .2s,transform .2s}
+.chat{position:fixed;right:20px;bottom:20px;z-index:70;width:402px;max-width:calc(100vw - 24px);height:min(640px,calc(100vh - 40px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px rgba(23,26,31,.22);display:flex;flex-direction:column;overflow:hidden}
+.chat-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:15px 16px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffdf9,#f5f2ea)}
+.chat-head b{font-size:15.5px;letter-spacing:-.01em}
+.chat-head .sub{display:block;font-size:12px;color:#61687a;margin-top:3px}
+.chat-close{background:none;border:0;font-size:22px;line-height:1;color:var(--ink-3);cursor:pointer;padding:0 3px;font-family:var(--sans)}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
+.msg{max-width:88%;font-size:14.5px;line-height:1.55;padding:11px 13px;border-radius:14px;overflow-wrap:anywhere}
+.msg.bot{background:var(--paper-2);border-bottom-left-radius:5px}
+.msg.user{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.msg.bot a{color:var(--accent)}
+.msg b{font-weight:600}
+.msg .also{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(0,0,0,.14);font-size:14px}
+.msg .also span{display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.typing{display:flex;gap:4px;align-items:center;height:11px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.chips:empty{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;color:#414852;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.askrow{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end;background:#fff}
+.askrow textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font:inherit;font-size:14.5px;line-height:1.45;max-height:96px;outline:none;background:var(--paper);color:var(--ink)}
+.askrow textarea:focus{border-color:var(--accent)}
+.askrow button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer}
+.fine{margin:0;padding:0 14px 12px;font-size:11.5px;color:#61687a;line-height:1.45;background:#fff}
+
+@media (max-width:820px){
+  body{font-size:16.5px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats>div:nth-child(2){border-right:0}
+  .stats>div:nth-child(1),.stats>div:nth-child(2){border-bottom:1px solid var(--line)}
+  .projects{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr;gap:0}
+  .nav a{display:none}
+  .sec{padding:56px 0}
+  .hero{padding:56px 0 44px}
+  blockquote{font-size:18px;padding:18px 20px}
+  .fab{padding:11px 16px;font-size:14px;right:14px;bottom:14px}
+  .nav .btn{padding:9px 16px;font-size:14px}
+  .hint{margin-bottom:8px}
+  .chat{right:0;bottom:0;width:100%;max-width:none;height:100%;border-radius:0;border:0}
+  body.chat-open{overflow:hidden}
+  .notes li{grid-template-columns:1fr;gap:2px}
+  .notes .when{padding-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001s!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-in">
+    <a class="brand" href="#atas">Zhabyan Rafnan<small>Statistika · Sains Data</small></a>
+    <nav class="nav">
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#catatan">Catatan</a>
+      <button class="btn" data-open-chat>Tanya</button>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <section class="wrap hero">
+    <p class="eyebrow">Universitas Negeri Semarang · FMIPA</p>
+    <h1>Zhabyan Rafnan<span>Nur Qohharsya</span></h1>
+    <p class="lead">Data resmi pemerintah sudah bertahun-tahun ada di internet, tapi jarang ada alat bacanya. Sebagian besar pekerjaan saya menutup jarak itu: dashboard gempa BMKG, pencarian katalog Satu Data, audit digit anggaran daerah, dan peta kemiskinan 514 kabupaten.</p>
+    <div class="actions">
+      <a class="btn" href="#proyek">Lihat proyek</a>
+      <button class="btn ghost" data-open-chat>Tanya soal saya</button>
+    </div>
+    <dl class="stats">
+      <div><dt>6</dt><dd>repo publik, empat lagi disimpan privat</dd></div>
+      <div><dt>514</dt><dd>kabupaten dan kota dianalisis secara spasial</dd></div>
+      <div><dt>747 rb</dt><dd>dataset Satu Data bisa dicari lewat satu kolom</dd></div>
+      <div><dt>11</dt><dd>repositori kampus dipanen untuk korpus skripsi</dd></div>
+    </dl>
+    <p class="hint">Tombol tanya membuka asisten kecil di pojok kanan bawah. Coba "python-nya sampai mana" atau "proyek favoritnya yang mana".</p>
+  </section>
+
+  <section class="wrap sec" id="tentang">
+    <h2><span class="num">01</span>Tentang</h2>
+    <p class="body">Saya Zhabyan Rafnan Nur Qohharsya, mahasiswa Program Studi Statistika dan Sains Data FMIPA Universitas Negeri Semarang. Kalau saya buka proyek saya sendiri, semuanya berputar di pertanyaan yang sama: data resmi yang sudah dipublikasikan pemerintah itu sebenarnya bisa bilang apa?</p>
+    <p class="body">Pertanyaan itu yang membuat saya menggarap <b>Nusantara DataHub</b>, dashboard Next.js yang menyatukan gempa BMKG, katalog Satu Data Indonesia, prakiraan cuaca Open-Meteo, dan glosarium 46 istilah statistik. Bagian tersulitnya bukan desain, tapi berurusan dengan portal yang kadang membalas HTTP 200 berisi halaman kosong. Saya harus bisa membedakan "memang tidak ada hasil" dari "servernya sedang bermasalah", lalu mengulang permintaan tanpa pernah memasukkan hasil palsu ke cache.</p>
+    <p class="body">Di jalur akademik, saya memakai Moran's I, LISA, dan regresi spasial untuk memetakan kemiskinan dan stunting di 514 kabupaten dan kota. Proyek lain menguji APBD dan dana desa dengan Hukum Benford untuk melihat daerah mana yang pola digitnya menyimpang. Dua-duanya berangkat dari materi kuliah, lalu saya bawa sampai jadi aplikasi Streamlit yang bisa dicoba orang lain, bukan berhenti di notebook.</p>
+    <p class="body">Saya juga ikut Kaggle. Di NFL Big Data Bowl 2027 saya menyusun indeks kinematika dari data pelacakan 10 Hz untuk memprediksi tambahan YAC receiver, korelasinya 0,43 setelah disesuaikan urutan draft. Di Name That LLM saya mencoba menebak 18 model bahasa mana yang menulis sebuah paragraf, dan itu jauh lebih sulit daripada kelihatannya.</p>
+    <p class="body">Ada juga korpus skripsi statistika se-Indonesia yang saya panen lewat OAI-PMH dari 11 repositori kampus: tren topik, kata kunci yang sering muncul bersamaan, dan seberapa banyak judul yang mirip antar kampus. Beberapa kampus menolak dengan 403 karena WAF, dan saya biarkan saja daripada dipaksa.</p>
+    <p class="body">Saya belum merasa jago di satu bidang tertentu, dan untuk mahasiswa yang masih di tengah jalan menurut saya itu wajar. Yang saya cukup yakin: kalau ada data resmi yang belum punya alat baca, saya biasanya tidak tahan untuk membuatnya sendiri.</p>
+    <blockquote>
+      Bagian tersulitnya bukan tampilan. Portal datanya membalas dengan status 200, isinya halaman kosong.
+      <footer>Catatan waktu menggarap Nusantara DataHub</footer>
+    </blockquote>
+  </section>
+
+  <section class="wrap sec" id="keahlian">
+    <h2><span class="num">02</span>Keahlian</h2>
+    <p class="body">Tanpa angka persentase. Tiap bagian menyebut proyek tempat keahlian itu benar-benar dipakai.</p>
+    <div class="grid-2">
+      <div class="skill">
+        <h3>Statistika terapan</h3>
+        <p>Uji hipotesis (uji-t berpasangan, ANOVA, khi-kuadrat), uji asumsi, control chart, regresi, analisis klaster, deret waktu, Hukum Benford, dan statistika spasial lewat Moran's I, LISA, serta regresi spasial. Terlihat di <code>spatial-stats-id</code> dan <code>benford-apbd</code>.</p>
+      </div>
+      <div class="skill">
+        <h3>Python</h3>
+        <p><code>pandas</code>, <code>numpy</code>, <code>scipy</code>, <code>statsmodels</code>, <code>scikit-learn</code>, <code>Streamlit</code>. Termasuk bagian yang jarang diceritakan: normalisasi payload API yang berubah, validasi respons, dan cache yang tidak boleh menyimpan hasil kosong.</p>
+      </div>
+      <div class="skill">
+        <h3>R</h3>
+        <p>R Markdown untuk laporan yang menggabungkan kode, output, dan narasi jadi satu dokumen Word atau PDF. Versi <code>.Rmd</code> dan <code>.tex</code>-nya ikut disimpan.</p>
+      </div>
+      <div class="skill">
+        <h3>Web dan antarmuka</h3>
+        <p>Next.js 15 (App Router, route handler sebagai proxy), TypeScript, React, Tailwind, Leaflet, PWA dengan service worker. Untuk alat kecil lebih suka satu file HTML tanpa build step.</p>
+      </div>
+      <div class="skill">
+        <h3>Data engineering kecil</h3>
+        <p>Harvest metadata lewat OAI-PMH dengan resumption token, penyimpanan SQLite, harvest inkremental berbasis datestamp, deduplikasi, dan analisis co-occurrence kata kunci. Semuanya di <code>korpus-skripsi-statistika</code>.</p>
+      </div>
+      <div class="skill">
+        <h3>Basis data dan perkakas</h3>
+        <p>MySQL untuk skema, join, dan fungsi agregasi. SPSS untuk ANOVA, uji lanjut, dan control chart. Git dan GitHub untuk semua proyek, ditambah dasar C++ dari tugas kuliah.</p>
+      </div>
+    </div>
+    <p class="note-line">Yang masih saya pelajari: deep learning untuk computer vision, karena proyek BISINDO dan deteksi kantuk masih bertumpu pada MediaPipe dan geometri. Saya juga sedang membenahi cara menulis metodologi supaya laporan tidak cuma berisi hasil.</p>
+  </section>
+
+  <section class="wrap sec" id="proyek">
+    <h2><span class="num">03</span>Proyek</h2>
+    <p class="body">Sepuluh proyek, enam di antaranya ada di repo publik. Sisanya privat, jadi tautannya tidak dipasang di sini.</p>
+    <div class="projects">
+
+      <article class="proj">
+        <div class="proj-top"><h3>Nusantara DataHub</h3><span class="badge">live</span></div>
+        <p class="stack">Next.js 15 · TypeScript · Leaflet · Netlify</p>
+        <p class="desc">Empat sumber data pemerintah dalam satu dashboard: gempa BMKG dengan analitik 90 hari, pencarian 747 ribu dataset Satu Data lengkap dengan filter facet dan ekspor CSV, prakiraan cuaca seluruh kota dan kabupaten, glosarium statistik. Semua lewat proxy server dengan cache ber-TTL dan 12 unit test yang jalan tanpa jaringan.</p>
+        <div class="plinks">
+          <a href="https://nusantara-datahub.netlify.app" target="_blank" rel="noopener">Demo</a>
+          <a href="https://github.com/zhabyanrafnannq/nusantara-datahub" target="_blank" rel="noopener">Repo</a>
+          <button data-q="Ceritakan soal Nusantara DataHub">Tanya bagian ini</button>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><h3>spatial-stats-id</h3><span class="badge">analisis</span></div>
+        <p class="stack">Python · statsmodels · Streamlit</p>
+        <p class="desc">Statistik spasial untuk 514 kabupaten dan kota: Moran's I, klaster LISA, dan regresi spasial pada kemiskinan serta stunting. Data BPS 2022 dan SSGI 2022, geometri wilayah dari BIG, hasilnya bisa dijelajahi lewat Streamlit.</p>
+        <div class="plinks">
+          <a href="https://github.com/zhabyanrafnannq/spatial-stats-id" target="_blank" rel="noopener">Repo</a>
+          <button data-q="Apa itu spatial-stats-id?">Tanya bagian ini</button>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><h3>benford-apbd</h3><span class="badge">analisis</span></div>
+        <p class="stack">Python · pandas · Streamlit</p>
+        <p class="desc">Uji Hukum Benford untuk APBD dan dana desa dari portal DJPK Kemenkeu: unduh data, uji sebaran digit pertama, peringkat simpangan per daerah, lalu laporan dan dashboard. Penyaringan awal untuk memilih daerah yang layak diperiksa, bukan tuduhan.</p>
+        <div class="plinks">
+          <a href="https://github.com/zhabyanrafnannq/benford-apbd" target="_blank" rel="noopener">Repo</a>
+          <button data-q="Apa itu benford-apbd?">Tanya bagian ini</button>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><h3>korpus-skripsi-statistika</h3><span class="badge muted">privat</span></div>
+        <p class="stack">Python · OAI-PMH · SQLite</p>
+        <p class="desc">Panen metadata skripsi statistika dari 11 repositori kampus lewat OAI-PMH, lalu analisis tren topik, jaringan kata kunci, dan indeks kemiripan judul antar kampus. Harvest berikutnya hanya mengambil record baru.</p>
+        <div class="plinks">
+          <button data-q="Apa itu korpus-skripsi-statistika?">Tanya bagian ini</button>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><h3>NFL Big Data Bowl 2027</h3><span class="badge muted">privat</span></div>
+        <p class="stack">Python · Kaggle · tracking 10 Hz</p>
+        <p class="desc">Indeks kinematika dari drill Gauntlet untuk memprediksi tambahan YAC receiver. Korelasi 0,43 setelah disesuaikan urutan draft, dan indeksnya masih memberi sinyal untuk pemain yang memilih tidak ikut uji 3-cone atau shuttle.</p>
+        <div class="plinks">
+          <button data-q="Ceritakan proyek NFL-nya">Tanya bagian ini</button>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><h3>Name That LLM</h3><span class="badge muted">privat</span></div>
+        <p class="stack">Jupyter · scikit-learn · balanced accuracy</p>
+        <p class="desc">Klasifikasi 18 model bahasa dari potongan teks yang mereka tulis. Kompetisi berbasis kode, jadi seluruh pipeline harus jalan di dalam notebook. Skor bertahan di sekitar 0,68 di public leaderboard, sementara puncaknya 0,75.</p>
+        <div class="plinks">
+          <button data-q="Apa itu Name That LLM?">Tanya bagian ini</button>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><h3>Dashboard Kehadiran NYC</h3><span class="badge">kelompok</span></div>
+        <p class="stack">Streamlit · 277 ribu baris</p>
+        <p class="desc">Kehadiran siswa sekolah negeri New York 2018–2019: tren bulanan, perbedaan antar borough, deteksi hari tidak normal, dan peringkat sekolah. Proyek kelompok Big Data dan Basis Data, Kelompok 07.</p>
+        <div class="plinks">
+          <a href="https://github.com/zhabyanrafnannq/dashboard-kehadiran-nyc" target="_blank" rel="noopener">Repo</a>
+          <button data-q="Proyek dashboard NYC itu apa?">Tanya bagian ini</button>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><h3>Bike Sharing Dashboard</h3><span class="badge">kelas</span></div>
+        <p class="stack">Streamlit · matplotlib</p>
+        <p class="desc">Submission kelas analisis data Dicoding: pola permintaan sewa sepeda 2011–2012 berdasarkan jam dan cuaca, ditambah analisis klaster manual tanpa library clustering.</p>
+        <div class="plinks">
+          <a href="https://github.com/zhabyanrafnannq/bike-sharing-dashboard" target="_blank" rel="noopener">Repo</a>
+          <button data-q="Dashboard bike sharing itu tugas apa?">Tanya bagian ini</button>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><h3>StatKit</h3><span class="badge muted">privat</span></div>
+        <p class="stack">HTML satu file · PWA · tanpa dependensi</p>
+        <p class="desc">Kalkulator statistik sekitar 58 KB yang jalan tanpa internet: deskriptif, uji-t, khi-kuadrat, ANOVA, regresi, plus tabel distribusi t, z, F, dan χ². Mesin hitungnya diuji di Node sebelum disuntik ke template.</p>
+        <div class="plinks">
+          <button data-q="StatKit itu apa?">Tanya bagian ini</button>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><h3>Computer Vision</h3><span class="badge">4 proyek</span></div>
+        <p class="stack">Python · OpenCV · MediaPipe · CPU saja</p>
+        <p class="desc">Penerjemah isyarat BISINDO ke teks, deteksi kantuk berbasis Eye Aspect Ratio, pengenalan ekspresi wajah, dan deteksi wajah Haar Cascade. Semuanya diuji di laptop kelas bawah tanpa TensorFlow atau PyTorch.</p>
+        <div class="plinks">
+          <button data-q="Proyek computer vision-nya apa saja?">Tanya bagian ini</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="wrap sec" id="catatan">
+    <h2><span class="num">04</span>Catatan</h2>
+    <ul class="notes">
+      <li>
+        <div class="when">2026</div>
+        <div><b>Karya tulis tercatat sebagai ciptaan</b><span>"Evaluating the Impact of Car Free Day on Air Quality Using Paired Sample T-Test", nomor EC002026095667, pemegang hak cipta UNNES. Ditulis bertim.</span></div>
+      </li>
+      <li>
+        <div class="when">2026</div>
+        <div><b>Penanggung jawab keuangan CabJam</b><span>Usaha selai kubis kelompok 16 mata kuliah Kewirausahaan. Mencatat biaya bahan, menetapkan harga, menghitung laba per produksi dari produksi perdana September 2026 sampai Gelar Karya MIPA.</span></div>
+      </li>
+      <li>
+        <div class="when">2026</div>
+        <div><b>Survei KKMP di Cepoko</b><span>Menyusun angket, mengambil data ke responden, lalu mengolah dan menuliskan hasilnya jadi laporan.</span></div>
+      </li>
+      <li>
+        <div class="when">2026</div>
+        <div><b>Dua kompetisi Kaggle</b><span>NFL Big Data Bowl 2027 jalur University Track dan Name That LLM. Tidak ada medali yang diklaim di halaman ini.</span></div>
+      </li>
+      <li>
+        <div class="when">2026</div>
+        <div><b>Magang mandiri</b><span>Dijalani sebagai inisiatif sendiri tanpa rekognisi mata kuliah. Nama mitranya tidak dicantumkan di halaman publik ini; bisa diminta langsung.</span></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="kontak">
+    <h2><span class="num">05</span>Kontak</h2>
+    <p class="body">Email dan nomor telepon sengaja tidak dipasang di halaman publik ini. Untuk keperluan resmi, bisa diminta lewat salah satu kanal di bawah.</p>
+    <div class="links">
+      <a class="link-card" href="https://github.com/zhabyanrafnannq" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/zhabyanrafnannq</span></a>
+      <a class="link-card" href="https://www.kaggle.com/zhabyanrafnan01" target="_blank" rel="noopener"><b>Kaggle</b><span>kaggle.com/zhabyanrafnan01</span></a>
+      <a class="link-card" href="https://nusantara-datahub.netlify.app" target="_blank" rel="noopener"><b>Demo aplikasi</b><span>nusantara-datahub.netlify.app</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Zhabyan Rafnan Nur Qohharsya · Statistika dan Sains Data, FMIPA UNNES.</p>
+    <p>Halaman ini satu file HTML tanpa framework. Asisten tanya jawabnya juga jalan di browser, tanpa mengirim pertanyaan ke server mana pun.</p>
+  </div>
+</footer>
+
+<button class="fab" id="fab" data-open-chat>
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4 3v-6.2A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg>
+  Tanya soal saya
+</button>
+
+<section class="chat" id="chat" hidden aria-label="Tanya jawab soal profil">
+  <div class="chat-head">
+    <div>
+      <b>Tanya soal Zhabyan</b>
+      <span class="sub">jawaban dari catatan profil, jalan tanpa internet</span>
+    </div>
+    <button class="chat-close" id="chat-close" aria-label="Tutup">×</button>
+  </div>
+  <div class="log" id="log" role="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="askrow" id="ask">
+    <textarea id="q" rows="1" placeholder="Tulis pertanyaan, misalnya soal proyek" aria-label="Pertanyaan"></textarea>
+    <button type="submit">Kirim</button>
+  </form>
+  <p class="fine">Bukan model bahasa. Pertanyaan dicocokkan dengan 43 catatan profil di halaman ini, tanpa API dan tanpa data keluar dari browser.</p>
+</section>
+
+<noscript>
+  <div class="wrap" style="padding:24px;border-top:1px solid var(--line)">
+    <p>Asisten tanya jawab butuh JavaScript. Isi profilnya tetap bisa dibaca tanpa JavaScript.</p>
+  </div>
+</noscript>
+
+<script>
+/*__CORE__*/
+</script>
+
+<script>
+(function () {
+  var chat = document.getElementById("chat");
+  var fab = document.getElementById("fab");
+  var log = document.getElementById("log");
+  var chips = document.getElementById("chips");
+  var form = document.getElementById("ask");
+  var input = document.getElementById("q");
+  var closeBtn = document.getElementById("chat-close");
+  var started = false;
+  var busy = false;
+
+  function el(tag, cls, html) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (html) node.innerHTML = html;
+    return node;
+  }
+
+  function scrollDown() {
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function addMsg(who, html) {
+    var m = el("div", "msg " + who, html);
+    log.appendChild(m);
+    scrollDown();
+    return m;
+  }
+
+  function renderChips(list) {
+    chips.innerHTML = "";
+    (list || []).forEach(function (text) {
+      var b = el("button", "chip", text);
+      b.type = "button";
+      b.addEventListener("click", function () { send(text); });
+      chips.appendChild(b);
+    });
+  }
+
+  function typing() {
+    var m = el("div", "msg bot");
+    m.id = "typing";
+    m.innerHTML = '<div class="typing"><i></i><i></i><i></i></div>';
+    log.appendChild(m);
+    scrollDown();
+    return m;
+  }
+
+  function send(text) {
+    var q = String(text || "").trim();
+    if (!q || busy) return;
+    busy = true;
+    addMsg("user", q.replace(/[<>&]/g, function (c) {
+      return { "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c];
+    }));
+    input.value = "";
+    input.style.height = "auto";
+    chips.innerHTML = "";
+    var t = typing();
+
+    var res;
+    try {
+      res = answer(q);
+    } catch (err) {
+      res = { a: "Ada yang gagal di mesin pencocoknya. Coba pertanyaan lain.", chips: SUGGEST.slice(0, 3) };
+    }
+
+    setTimeout(function () {
+      if (t && t.parentNode) t.parentNode.removeChild(t);
+      addMsg("bot", res.a);
+      renderChips(res.chips);
+      busy = false;
+    }, 380 + Math.min(q.length * 9, 420));
+  }
+
+  function openChat(question) {
+    chat.hidden = false;
+    fab.hidden = true;
+    document.body.classList.add("chat-open");
+    if (!started) {
+      started = true;
+      addMsg("bot", "Halo. Saya bisa menjawab soal proyek, keahlian, kuliah, kompetisi, karya yang tercatat, atau cara menghubungi. Tanya bebas, atau klik salah satu tombol di bawah.");
+      renderChips(SUGGEST.slice(0, 4));
+    }
+    if (question) {
+      send(question);
+    } else {
+      setTimeout(function () { input.focus(); }, 60);
+    }
+  }
+
+  function closeChat() {
+    chat.hidden = true;
+    fab.hidden = false;
+    document.body.classList.remove("chat-open");
+    tuckFab();
+    fab.focus();
+  }
+
+  function tuckFab() {
+    if (window.innerWidth > 820) { fab.classList.remove("tuck"); return; }
+    fab.classList.toggle("tuck", window.scrollY < 300 && chat.hidden);
+  }
+  window.addEventListener("scroll", tuckFab, { passive: true });
+  window.addEventListener("resize", tuckFab);
+  tuckFab();
+
+  document.querySelectorAll("[data-open-chat]").forEach(function (b) {
+    b.addEventListener("click", function () { openChat(); });
+  });
+
+  document.querySelectorAll("[data-q]").forEach(function (b) {
+    b.addEventListener("click", function () { openChat(b.getAttribute("data-q")); });
+  });
+
+  closeBtn.addEventListener("click", closeChat);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !chat.hidden) closeChat();
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    send(input.value);
+  });
+
+  input.addEventListener("input", function () {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 96) + "px";
+  });
+
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      send(input.value);
+    }
+  });
+})();
+</script>
+</body>
+</html>
