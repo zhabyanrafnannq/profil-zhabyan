@@ -1,0 +1,10 @@
+Logo tanpa latar
+
+Buang plat gelap: favicon sekarang Z transparan saja.
+Cincin dilepas di semua ukuran karena di 16px memakan
+ruang sampai Z jadi bintik.
+
+SVG pakai prefers-color-scheme: mint gelap untuk tema
+terang, mint terang untuk tema gelap. ICO memakai satu
+warna (#2f9e78) yang lolos kontras di tab terang maupun
+gelap.
