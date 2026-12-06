@@ -14,6 +14,9 @@ Satu halaman profil berbahasa Indonesia, plus asisten kecil yang bisa ditanyai s
 | `test_core.js` | 65 pertanyaan uji beserta jawaban yang diharapkan. |
 | `foto.jpg` | foto profil, dipotong 1,45:1 dengan mata di sepertiga atas. |
 | `buka.bat` | klik dua kali untuk membuka halaman di browser. |
+| `favicon.svg` | logo Z: cincin + Z Georgia bold, warna mint di plat gelap. Vektor, dipakai browser modern. |
+| `favicon.ico` | versi raster 16/32/48 untuk browser lama dan Windows. |
+| `apple-touch-icon.png` | 180×180 untuk layar utama iOS. |
 
 Jangan menyunting `index.html` langsung. Ubah `core.js` atau `template.html`, lalu jalankan `node build.js`.
 
@@ -191,6 +194,18 @@ Aturan praktisnya: kalau teksnya dibaca berurutan lebih dari satu baris, pakai s
 Ukuran label mono dijaga di 9–10,5 px, isi serif 15–18 px, judul 21–34 px. Angka di strip ringkasan 27 px supaya tidak berubah jadi pajangan angka raksasa.
 
 Hasil pemeriksaan di browser: seluruh elemen di halaman hanya menghasilkan tiga nilai `font-family` (serif, mono, sans), tidak ada yang menyimpang.
+
+## Logo dan favicon
+
+Logonya huruf Z Georgia bold di dalam cincin tipis: mint `#8fe3c0` di atas plat gelap `#0e1110`. Tiga berkas, tiga tugas.
+
+`favicon.svg` yang utama — vektor, tajam di layar mana pun, dipakai Chrome, Firefox, dan Safari modern. `favicon.ico` berisi tiga resolusi (16/32/48) untuk browser lama. `apple-touch-icon.png` 180 piksel untuk iOS.
+
+Di 16 piksel cincinnya dilepas. Bukan lupa: cincin 1 piksel hancur jadi bintik di grid sekecil itu, sementara Z sendirian tetap terbaca. Jadi ikon kecil cuma Z, ikon besar pakai cincin.
+
+Ketiga berkas ikon disalin ke `dist/` oleh `build.js`, jadi `node build.js` selalu menyiapkan folder deploy dengan lengkap. Di HTML, `favicon.ico` disisipkan sebagai data URI supaya halaman tetap satu berkas saat dibuka lewat `file://`; `favicon.svg` juga data URI; hanya `apple-touch-icon.png` yang dirujuk sebagai berkas, dan hanya dipakai iOS.
+
+Kalau mau mengganti logonya, ubah `favicon.svg` (dan `.ico` serta `.png`-nya), lalu jalankan `node build.js`. Tidak ada yang perlu disentuh di `template.html` selain kalau kamu mengganti data URI-nya juga.
 
 ## Catatan anti-slop
 

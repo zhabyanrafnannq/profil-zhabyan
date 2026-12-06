@@ -32,4 +32,15 @@ console.log(`index.html: ${(Buffer.byteLength(out) / 1024).toFixed(1)} KB`);
 const dist = path.join(dir, "dist");
 fs.mkdirSync(dist, { recursive: true });
 fs.writeFileSync(path.join(dist, "index.html"), out, "utf8");
+
+// aset ikon ikut disalin supaya favicon.ico & apple-touch-icon bisa diambil langsung
+for (const nama of ["favicon.ico", "favicon.svg", "apple-touch-icon.png"]) {
+  const asal = path.join(dir, nama);
+  if (fs.existsSync(asal)) {
+    fs.copyFileSync(asal, path.join(dist, nama));
+    console.log(`dist/${nama}: ${fs.statSync(asal).size} B`);
+  } else {
+    console.log(`dist/${nama}: peringatan, berkas tidak ditemukan`);
+  }
+}
 console.log("dist/index.html: siap deploy");
