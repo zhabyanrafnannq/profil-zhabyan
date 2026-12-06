@@ -86,10 +86,10 @@ Menghasilkan URL `https://<nama>.<kata>.workers.dev` yang berlaku **60 menit**. 
 ### Deploy permanen
 ```
 npx wrangler login
-npx wrangler pages project create profil-zhabyan --production-branch main
-npx wrangler pages deploy dist --project-name profil-zhabyan
+npx wrangler pages project create zhabyanrafnan --production-branch main
+npx wrangler pages deploy dist --project-name zhabyanrafnan
 ```
-Hasil: `https://profil-zhabyan.pages.dev`. Setiap deploy berikutnya cukup ulangi perintah terakhir.
+Hasil: `https://zhabyanrafnan.pages.dev`. Setiap deploy berikutnya cukup ulangi perintah terakhir.
 
 ### Deploy via GitHub (otomatis tiap push)
 1. Push repo ke GitHub.
